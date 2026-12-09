@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="index.title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Primary SEO Meta Tags -->
+    <title>Qopy - Enterprise-Grade Secure Text & File Sharing | Client-Side Encryption | Quick Share Mode</title>
+    <meta name="description" data-i18n-attr="content:index.meta.description" content="Share text and files securely with enterprise-grade client-side encryption. Zero-knowledge architecture, Quick Share mode, hybrid security, unified platform, no registration required. Ultimate privacy-first alternative to Pastebin.">
+    <meta name="keywords" content="text sharing, file sharing, secure paste, temporary text, client-side encryption, pastebin alternative, secure text sharing, secure file sharing, anonymous text sharing, encrypted text, temporary links, privacy-first">
+    <meta name="author" content="Qopy - Alana Helfrich">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qopy.app/">
+    <meta property="og:title" content="Qopy - Enterprise-Grade Secure Text & File Sharing">
+    <meta property="og:description" content="Share text and files securely with enterprise-grade client-side encryption. Zero-knowledge architecture, Quick Share mode, hybrid security, unified platform, no registration required.">
+    <meta property="og:image" content="https://qopy.app/logos/Main%20Qopy%20logo.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Qopy">
+    <meta property="og:locale" content="en_US">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://qopy.app/">
+    <meta property="twitter:title" content="Qopy - Enterprise-Grade Secure Text & File Sharing">
+    <meta property="twitter:description" content="Share text and files securely with enterprise-grade client-side encryption. Zero-knowledge architecture, Quick Share mode, hybrid security, unified platform, no registration required.">
+    <meta property="twitter:image" content="https://qopy.app/logos/Main%20Qopy%20logo.png">
+    
+    <!-- Additional SEO Meta Tags -->
+    <meta name="theme-color" content="#1f45d1">
+    <meta name="msapplication-TileColor" content="#1f45d1">
+    <meta name="mobile-web-app-capable" content="yes">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://qopy.app/">
+    
+    <!-- Favicon and Icons -->
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/logos/Favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/logos/Favicon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/logos/Favicon.png">
+    
+    <!-- Fonts are self-hosted (see styles.css @font-face); no third-party requests -->
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="/styles.css">
+
+    <!-- i18n (German / English), must load before first paint -->
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+    
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Qopy",
+        "description": "Secure temporary text and file sharing service with client-side encryption and automatic expiration",
+        "url": "https://qopy.app",
+        "applicationCategory": "ProductivityApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "Enterprise-grade client-side encryption",
+            "Zero-knowledge architecture",
+            "Unified text and file sharing",
+            "Multi-part file upload system",
+            "Quick Share mode",
+            "Enhanced security mode",
+            "Hybrid security system",
+            "Automatic expiration",
+            "No registration required",
+            "Access code protection",
+            "One-time access",
+            "Client-side QR generation",
+            "Mobile responsive",
+            "API access",
+            "Redis caching (optional)"
+        ],
+        "author": {
+            "@type": "Person",
+            "name": "Alana Helfrich",
+            "url": "https://github.com/helfinity/qopy"
+        },
+        "publisher": {
+            "@type": "Person",
+            "name": "Alana Helfrich",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://qopy.app/logos/Main%20Qopy%20logo.png"
+            }
+        },
+        "screenshot": "https://qopy.app/logos/Main%20Qopy%20logo.png",
+        "softwareVersion": "1.0",
+        "datePublished": "2024-01-01",
+        "dateModified": "2024-12-19"
+    }
+    </script>
+    
+    <!-- Contact / Responsible Party Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Alana Helfrich",
+        "url": "https://github.com/helfinity/qopy",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "email": "qopy@helfinity.de",
+            "contactType": "customer service"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Am Edelspfad 6",
+            "addressLocality": "Friedberg",
+            "postalCode": "61169",
+            "addressCountry": "DE"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-subtitle" data-i18n="header.subtitle">Paste and share your content on</div>
+                <div class="typing-logo">
+                    <span id="typing-text"></span>
+                    <span class="cursor"></span>
+                </div>
+                <nav class="site-links" aria-label="Main">
+                    <a href="/features.html" data-i18n="nav.features">Features</a>
+                    <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a>
+                    <a href="https://github.com/helfinity/qopy" target="_blank" rel="noopener" data-i18n="nav.opensource">Open Source</a>
+                    <span data-lang-switch></span>
+                    <a href="/" class="nav-cta" data-i18n="nav.cta">Share securely</a>
+                </nav>
+            </div>
+        </header>
+
+        <section class="hero" aria-labelledby="hero-title">
+            <p class="hero-eyebrow"><span class="hero-dot" aria-hidden="true"></span><span data-i18n="index.hero.eyebrow">End-to-end encrypted · Zero-knowledge</span></p>
+            <h1 id="hero-title" class="hero-title" data-i18n-html="index.hero.title">Share sensitive data.<br><span class="hero-accent">Securely and temporarily.</span></h1>
+            <p class="hero-lead" data-i18n="index.hero.lead">Passwords, contracts and files are encrypted in your browser before they leave your device. Links expire automatically, and we can never read what you share.</p>
+            <ul class="trust-row" aria-label="Security highlights" data-i18n-attr="aria-label:index.trust.label">
+                <li class="trust-item"><span class="trust-icon trust-icon-lock" aria-hidden="true"></span>AES-256-GCM</li>
+                <li class="trust-item"><span class="trust-icon trust-icon-eye" aria-hidden="true"></span><span data-i18n="index.trust.zk">Zero-knowledge</span></li>
+                <li class="trust-item"><span class="trust-icon trust-icon-clock" aria-hidden="true"></span><span data-i18n="index.trust.expiry">Auto-expiry</span></li>
+                <li class="trust-item"><span class="trust-icon trust-icon-shield" aria-hidden="true"></span><span data-i18n="index.trust.gdpr">No tracking, GDPR</span></li>
+                <li class="trust-item"><span class="trust-icon trust-icon-code" aria-hidden="true"></span><span data-i18n="index.trust.oss">Open source</span></li>
+            </ul>
+        </section>
+
+
+        <nav class="tab-nav">
+            <button id="share-tab" class="tab-button active" data-i18n="index.tab.text">Share Text</button>
+            <button id="file-tab" class="tab-button" data-i18n="index.tab.files">Share Files</button>
+            <button id="retrieve-tab" class="tab-button" data-i18n="index.tab.retrieve">Retrieve</button>
+        </nav>
+
+        <!-- Share Tab -->
+        <main id="share-section" class="section active">
+            <div class="form-container">
+                <div class="input-group">
+                    <div class="textarea-container">
+                        <textarea
+                            id="content-input"
+                            placeholder="Paste or type your content here..."
+                            rows="10"
+                            maxlength="100000"
+                            aria-label="Content to share"
+                            data-i18n-attr="placeholder:index.content.placeholder; aria-label:index.content.label"
+                        ></textarea>
+                        <div class="char-counter">
+                            <span id="char-count">0</span> / 100,000
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="expiration-select" class="label" data-i18n="index.expires_in">Expires in:</label>
+                        <select id="expiration-select" class="select">
+                            <option value="5min" data-i18n="exp.5min">5 minutes</option>
+                            <option value="15min" data-i18n="exp.15min">15 minutes</option>
+                            <option value="30min" selected data-i18n="exp.30min">30 minutes</option>
+                            <option value="1hr" data-i18n="exp.1hr">1 hour</option>
+                            <option value="6hr" data-i18n="exp.6hr">6 hours</option>
+                            <option value="24hr" data-i18n="exp.24hr">24 hours</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="one-time-checkbox">
+                            <span class="checkmark"></span>
+                            <span data-i18n="index.onetime">Self-destruct after first read</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="quick-share-checkbox">
+                            <span class="checkmark"></span>
+                            <span data-i18n="index.quickshare">Quick Share Mode (6-digit code, 5min expiry, zero-knowledge encryption, self-destruct optional)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="input-group">
+                        <label for="password-input" class="label" data-i18n="index.password.label">Password (optional):</label>
+                        <input 
+                            type="password" 
+                            id="password-input" 
+                            placeholder="Enter password to protect content"
+                            data-i18n-attr="placeholder:index.password.placeholder"
+                            maxlength="128"
+                            class="input"
+                        >
+                    </div>
+                </div>
+
+                <button id="share-button" class="primary-button" data-i18n="index.share.button">
+                    Create Share Link
+                </button>
+
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="index.share.loading">Creating your secure link...</p>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-container">
+                <h3 class="faq-title" data-i18n="faq.title">Frequently Asked Questions</h3>
+                
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="what-is-qopy">
+                        <span data-i18n="faq.q.what-is-qopy">What is Qopy?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-what-is-qopy">
+                        <div data-lang="en">
+                            <p><strong>Qopy is an enterprise-grade secure text and file sharing service</strong> that allows you to share both text content and files temporarily without requiring registration. Your content is encrypted client-side with AES-256-GCM and automatically deleted after a specified time period, ensuring ultimate privacy and security.</p>
+
+                            <p><strong>Key features:</strong></p>
+                            <ul>
+                                <li><strong>Unified platform</strong> - Share both text and files securely</li>
+                                <li><strong>Client-side encryption</strong> - Content encrypted in your browser before transmission</li>
+                                <li><strong>Zero-knowledge architecture</strong> - We literally cannot read your content</li>
+                                <li><strong>Multi-part file uploads</strong> - Large files uploaded in secure chunks</li>
+                                <li><strong>Quick Share mode</strong> - 6-character codes with zero-knowledge encryption for instant sharing with peers</li>
+                                <li><strong>Enhanced security mode</strong> - 10-character codes with URL secrets</li>
+                                <li><strong>Mobile-optimized</strong> - QR codes and responsive design</li>
+                                <li><strong>No registration</strong> - Instant sharing, completely anonymous</li>
+                            </ul>
+
+                        </div>
+                        <div data-lang="de">
+                            <p><strong>Qopy ist ein sicherer Dienst zum Teilen von Texten und Dateien</strong>, mit dem du Inhalte vorübergehend teilen kannst, ohne dich zu registrieren. Deine Inhalte werden im Browser mit AES-256-GCM verschlüsselt und nach der gewählten Zeit automatisch gelöscht.</p>
+
+                            <p><strong>Die wichtigsten Funktionen:</strong></p>
+                            <ul>
+                                <li><strong>Eine Plattform</strong> für Texte und Dateien</li>
+                                <li><strong>Verschlüsselung im Browser</strong>: Inhalte werden verschlüsselt, bevor sie gesendet werden</li>
+                                <li><strong>Zero-Knowledge-Architektur</strong>: Wir können deine Inhalte schlicht nicht lesen</li>
+                                <li><strong>Upload in Teilen</strong>: Große Dateien werden in sicheren Blöcken hochgeladen</li>
+                                <li><strong>Quick-Share-Modus</strong>: 6-stellige Codes mit Zero-Knowledge-Verschlüsselung für schnelles Teilen</li>
+                                <li><strong>Erweiterter Sicherheitsmodus</strong>: 10-stellige Codes mit URL-Geheimnis</li>
+                                <li><strong>Fürs Handy gemacht</strong>: QR-Codes und responsives Design</li>
+                                <li><strong>Keine Registrierung</strong>: sofort teilen, komplett anonym</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="how-secure">
+                        <span data-i18n="faq.q.how-secure">How secure is Qopy?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-how-secure">
+                        <div data-lang="en">
+                            <p><strong>Security implementation:</strong></p>
+                            <ul>
+                                <li><strong>Client-side encryption</strong> - Content encrypted in your browser with AES-256-GCM before transmission</li>
+                                <li><strong>Zero-knowledge architecture</strong> - Server cannot access plain text content under any circumstances</li>
+                                <li><strong>Hybrid security system</strong> - URL secrets combined with user passwords for defense in depth</li>
+                                <li><strong>PBKDF2 key derivation</strong> - 600,000 iterations (OWASP 2025 compliant) with per-clip random salts</li>
+                                <li><strong>Random IV generation</strong> - Cryptographically random 96-bit IV per encryption operation</li>
+                                <li><strong>Auto-expiration</strong> - Content automatically deletes after specified time period</li>
+                                <li><strong>Access code protection</strong> - Optional additional security layer</li>
+                                <li><strong>One-time access</strong> - Content deleted after first access if configured</li>
+                                <li><strong>Multi-layered rate limiting</strong> - Protection against abuse and spam</li>
+                                <li><strong>No IP tracking</strong> - IP addresses processed only for rate limiting, not stored</li>
+                                <li><strong>Binary storage</strong> - Encrypted content stored as BYTEA for efficiency</li>
+                            </ul>
+
+                        </div>
+                        <div data-lang="de">
+                            <p><strong>So ist die Sicherheit umgesetzt:</strong></p>
+                            <ul>
+                                <li><strong>Verschlüsselung im Browser</strong>: Inhalte werden vor dem Senden mit AES-256-GCM verschlüsselt</li>
+                                <li><strong>Zero-Knowledge-Architektur</strong>: Der Server kann unter keinen Umständen auf Klartext zugreifen</li>
+                                <li><strong>Hybrides Sicherheitssystem</strong>: URL-Geheimnis plus optionales Passwort für mehrschichtigen Schutz</li>
+                                <li><strong>PBKDF2-Schlüsselableitung</strong>: 600.000 Iterationen (OWASP 2025) mit zufälligem Salt pro Clip</li>
+                                <li><strong>Zufälliger IV</strong>: kryptografisch zufälliger 96-Bit-IV bei jeder Verschlüsselung</li>
+                                <li><strong>Automatische Löschung</strong>: Inhalte werden nach der gewählten Zeit gelöscht</li>
+                                <li><strong>Zugangscode</strong>: optionale zusätzliche Schutzschicht</li>
+                                <li><strong>Einmaliger Abruf</strong>: auf Wunsch wird der Inhalt nach dem ersten Abruf gelöscht</li>
+                                <li><strong>Mehrstufige Ratenbegrenzung</strong>: Schutz vor Missbrauch und Spam</li>
+                                <li><strong>Kein IP-Tracking</strong>: IP-Adressen werden nur zur Ratenbegrenzung verarbeitet, nicht gespeichert</li>
+                                <li><strong>Binäre Speicherung</strong>: verschlüsselte Inhalte werden effizient als BYTEA gespeichert</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="how-it-works">
+                        <span data-i18n="faq.q.how-it-works">How does Qopy work?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-how-it-works">
+                        <div data-lang="en">
+                            <p>Simple and powerful:</p>
+                            <ol>
+                                <li><strong>Paste your text or select your file</strong> - Enter up to 100,000 characters or upload files up to 100MB</li>
+                                <li><strong>Choose mode</strong> - Quick Share (6-digit, 5min) or Enhanced Security (10-digit, flexible expiry)</li>
+                                <li><strong>Set expiration</strong> - From 5 minutes to 24 hours</li>
+                                <li><strong>Add protection</strong> - Optional access code and one-time access</li>
+                                <li><strong>Get your link</strong> - Share the generated URL with QR code</li>
+                                <li><strong>Mobile sharing</strong> - QR codes generated client-side for privacy</li>
+                                <li><strong>Auto-retrieval</strong> - Direct links automatically load content</li>
+                                <li><strong>Keyboard shortcuts</strong> - Ctrl/Cmd + 1/2 for tab switching</li>
+                            </ol>
+                            <p><strong>Two sharing modes:</strong></p>
+                            <ul>
+                                <li><strong>Quick Share</strong> - 6-character codes, 5-minute expiry, zero-knowledge encryption — ideal for quick sharing with peers</li>
+                                <li><strong>Enhanced Security</strong> - 10-character codes, longer URL secrets, flexible expiry — for sensitive content requiring maximum protection</li>
+                            </ul>
+
+                        </div>
+                        <div data-lang="de">
+                            <p>Einfach und leistungsfähig:</p>
+                            <ol>
+                                <li><strong>Text einfügen oder Datei wählen</strong>: bis zu 100.000 Zeichen oder Dateien bis 100 MB</li>
+                                <li><strong>Modus wählen</strong>: Quick Share (6 Zeichen, 5 Min.) oder erweiterte Sicherheit (10 Zeichen, flexible Ablaufzeit)</li>
+                                <li><strong>Ablaufzeit festlegen</strong>: von 5 Minuten bis 24 Stunden</li>
+                                <li><strong>Schutz hinzufügen</strong>: optionaler Zugangscode und einmaliger Abruf</li>
+                                <li><strong>Link erhalten</strong>: den erzeugten Link samt QR-Code teilen</li>
+                                <li><strong>Aufs Handy</strong>: QR-Codes werden aus Datenschutzgründen im Browser erzeugt</li>
+                                <li><strong>Automatischer Abruf</strong>: direkte Links laden den Inhalt sofort</li>
+                                <li><strong>Tastenkürzel</strong>: Strg/Cmd + 1/2 zum Wechseln der Tabs</li>
+                            </ol>
+                            <p><strong>Zwei Modi zum Teilen:</strong></p>
+                            <ul>
+                                <li><strong>Quick Share</strong>: 6-stellige Codes, 5 Minuten gültig, Zero-Knowledge-Verschlüsselung. Ideal zum schnellen Teilen mit Leuten in deiner Nähe</li>
+                                <li><strong>Erweiterte Sicherheit</strong>: 10-stellige Codes, längere URL-Geheimnisse, flexible Ablaufzeit. Für sensible Inhalte, die maximalen Schutz brauchen</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="spam-protection">
+                        <span data-i18n="faq.q.spam-protection">How do you prevent spam and abuse?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-spam-protection">
+                        <div data-lang="en">
+                            <p>We implement a multi-layered rate limiting strategy to prevent abuse while ensuring fair usage for all users:</p>
+                            <ul>
+                                <li><strong>Burst protection</strong> - Prevents rapid-fire attacks and sudden traffic spikes</li>
+                                <li><strong>General API protection</strong> - Overall usage limits to maintain service stability</li>
+                                <li><strong>Share API protection</strong> - Specific limits for content creation to prevent spam</li>
+                                <li><strong>Retrieval API protection</strong> - Balanced limits for content access</li>
+                                <li><strong>IP-based enforcement</strong> - Rate limits are enforced based on your IP address</li>
+                                <li><strong>Temporary processing</strong> - IP addresses are only processed in memory for rate limiting</li>
+                                <li><strong>No permanent storage</strong> - IP addresses are not stored permanently or used for tracking</li>
+                                <li><strong>Browser extension blocking</strong> - Chrome extensions and other potentially malicious origins are blocked</li>
+                            </ul>
+                            <p><strong>Rate limit responses:</strong> When limits are exceeded, the service returns a 429 "Too Many Requests" status with information about limits and reset times.</p>
+                            <p><strong>Exempt endpoints:</strong> Health checks (/health, /api/health, /ping) and admin endpoints are exempt from rate limiting.</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <p>Wir setzen eine mehrstufige Ratenbegrenzung ein, die Missbrauch verhindert und trotzdem faire Nutzung für alle ermöglicht:</p>
+                            <ul>
+                                <li><strong>Burst-Schutz</strong>: verhindert Anfragen im Sekundentakt und plötzliche Lastspitzen</li>
+                                <li><strong>Allgemeiner API-Schutz</strong>: Gesamtlimits für einen stabilen Dienst</li>
+                                <li><strong>Schutz beim Teilen</strong>: eigene Limits für neue Inhalte gegen Spam</li>
+                                <li><strong>Schutz beim Abrufen</strong>: ausgewogene Limits für den Zugriff auf Inhalte</li>
+                                <li><strong>Nach IP-Adresse</strong>: die Limits gelten pro IP-Adresse</li>
+                                <li><strong>Nur im Arbeitsspeicher</strong>: IP-Adressen werden nur kurzzeitig im Speicher verarbeitet</li>
+                                <li><strong>Keine dauerhafte Speicherung</strong>: IP-Adressen werden weder dauerhaft gespeichert noch zum Tracking genutzt</li>
+                                <li><strong>Blockierte Browser-Erweiterungen</strong>: Chrome-Erweiterungen und andere potenziell schädliche Ursprünge werden blockiert</li>
+                            </ul>
+                            <p><strong>Bei Überschreitung:</strong> Der Dienst antwortet mit Status 429 „Too Many Requests“ und nennt Limits und Zeitpunkt des Zurücksetzens.</p>
+                            <p><strong>Ausgenommen:</strong> Health-Checks (/health, /api/health, /ping) und Admin-Endpunkte unterliegen keiner Ratenbegrenzung.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="data-privacy">
+                        <span data-i18n="faq.q.data-privacy">What about my data privacy?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-data-privacy">
+                        <div data-lang="en">
+                            <h4>What the server NEVER sees</h4>
+                            <ul>
+                                <li><strong>Plaintext content</strong> - Encrypted client-side before upload; server only stores ciphertext</li>
+                                <li><strong>Real filenames</strong> - Replaced with a random hash (e.g. <code>a7f3b2c9</code>) on the client before upload</li>
+                                <li><strong>Real MIME types</strong> - Encrypted inside the file payload; server only sees <code>application/octet-stream</code> or <code>text/plain</code></li>
+                                <li><strong>Plaintext access codes</strong> - Only a PBKDF2-SHA-512 hash (600,000 iterations) is sent to the server for access validation. The server cannot reverse this hash to recover your code.</li>
+                                <li><strong>URL secrets</strong> - Kept in the URL fragment (<code>#</code>), which is never transmitted to the server</li>
+                                <li><strong>Decryption keys</strong> - Generated and used only in your browser</li>
+                                <li><strong>IP addresses</strong> - Processed in-memory for rate limiting only, never stored in the database</li>
+                            </ul>
+
+                            <h4>What the server DOES store</h4>
+                            <p>All stored data auto-deletes when your chosen expiration time is reached.</p>
+                            <table style="width:100%; border-collapse:collapse; margin:0.5rem 0; font-size:0.9em;">
+                                <thead>
+                                    <tr style="border-bottom:2px solid var(--border-color); text-align:left;">
+                                        <th style="padding:0.4rem 0.6rem;">Data</th>
+                                        <th style="padding:0.4rem 0.6rem;">Actual value stored</th>
+                                        <th style="padding:0.4rem 0.6rem;">Purpose</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Encrypted content</td>
+                                        <td style="padding:0.4rem 0.6rem;">Binary blob (BYTEA)</td>
+                                        <td style="padding:0.4rem 0.6rem;">Core functionality</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Filename</td>
+                                        <td style="padding:0.4rem 0.6rem;">Random hash</td>
+                                        <td style="padding:0.4rem 0.6rem;">File reference</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Content type</td>
+                                        <td style="padding:0.4rem 0.6rem;"><code>text</code> or <code>file</code></td>
+                                        <td style="padding:0.4rem 0.6rem;">Routing logic</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">MIME type</td>
+                                        <td style="padding:0.4rem 0.6rem;"><code>application/octet-stream</code> or <code>text/plain</code></td>
+                                        <td style="padding:0.4rem 0.6rem;">Response headers</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">File size</td>
+                                        <td style="padding:0.4rem 0.6rem;">Padded size (not original)</td>
+                                        <td style="padding:0.4rem 0.6rem;">Chunk assembly</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Expiration time</td>
+                                        <td style="padding:0.4rem 0.6rem;">Unix timestamp</td>
+                                        <td style="padding:0.4rem 0.6rem;">Auto-deletion</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Access code hash</td>
+                                        <td style="padding:0.4rem 0.6rem;">PBKDF2-SHA-512 hash</td>
+                                        <td style="padding:0.4rem 0.6rem;">Authentication</td>
+                                    </tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);">
+                                        <td style="padding:0.4rem 0.6rem;">Feature flags</td>
+                                        <td style="padding:0.4rem 0.6rem;">one_time, quick_share, has_password</td>
+                                        <td style="padding:0.4rem 0.6rem;">Feature logic</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding:0.4rem 0.6rem;">Aggregate statistics</td>
+                                        <td style="padding:0.4rem 0.6rem;">Total clips, total accesses (no per-user data)</td>
+                                        <td style="padding:0.4rem 0.6rem;">Admin dashboard (permanent)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>No account needed, no tracking, no tracking cookies. GDPR compliant. Content is encrypted end-to-end — a server compromise would not expose plaintext data.</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <h4>Was der Server NIE sieht</h4>
+                            <ul>
+                                <li><strong>Klartext</strong>: wird vor dem Upload im Browser verschlüsselt; der Server speichert nur Chiffretext</li>
+                                <li><strong>Echte Dateinamen</strong>: werden vor dem Upload im Browser durch einen Zufallswert ersetzt (z. B. <code>a7f3b2c9</code>)</li>
+                                <li><strong>Echte MIME-Typen</strong>: stecken verschlüsselt in der Datei; der Server sieht nur <code>application/octet-stream</code> oder <code>text/plain</code></li>
+                                <li><strong>Zugangscodes im Klartext</strong>: an den Server geht nur ein PBKDF2-SHA-512-Hash (600.000 Iterationen) zur Prüfung. Daraus lässt sich dein Code nicht zurückrechnen.</li>
+                                <li><strong>URL-Geheimnisse</strong>: stehen im Fragment der URL (<code>#</code>), das nie an den Server übertragen wird</li>
+                                <li><strong>Schlüssel</strong>: werden nur in deinem Browser erzeugt und verwendet</li>
+                                <li><strong>IP-Adressen</strong>: werden nur im Speicher zur Ratenbegrenzung verarbeitet und nie in der Datenbank gespeichert</li>
+                            </ul>
+
+                            <h4>Was der Server speichert</h4>
+                            <p>Alle gespeicherten Daten werden zur gewählten Ablaufzeit automatisch gelöscht.</p>
+                            <table style="width:100%; border-collapse:collapse; margin:0.5rem 0; font-size:0.9em;">
+                                <thead>
+                                    <tr style="border-bottom:2px solid var(--border-color); text-align:left;">
+                                        <th style="padding:0.4rem 0.6rem;">Daten</th>
+                                        <th style="padding:0.4rem 0.6rem;">Tatsächlich gespeicherter Wert</th>
+                                        <th style="padding:0.4rem 0.6rem;">Zweck</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Verschlüsselter Inhalt</td><td style="padding:0.4rem 0.6rem;">Binärdaten (BYTEA)</td><td style="padding:0.4rem 0.6rem;">Kernfunktion</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Dateiname</td><td style="padding:0.4rem 0.6rem;">Zufallswert</td><td style="padding:0.4rem 0.6rem;">Dateiverweis</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Inhaltstyp</td><td style="padding:0.4rem 0.6rem;"><code>text</code> oder <code>file</code></td><td style="padding:0.4rem 0.6rem;">Routing</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">MIME-Typ</td><td style="padding:0.4rem 0.6rem;"><code>application/octet-stream</code> oder <code>text/plain</code></td><td style="padding:0.4rem 0.6rem;">Antwort-Header</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Dateigröße</td><td style="padding:0.4rem 0.6rem;">Aufgefüllte Größe (nicht die echte)</td><td style="padding:0.4rem 0.6rem;">Zusammensetzen der Blöcke</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Ablaufzeit</td><td style="padding:0.4rem 0.6rem;">Unix-Zeitstempel</td><td style="padding:0.4rem 0.6rem;">Automatische Löschung</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Hash des Zugangscodes</td><td style="padding:0.4rem 0.6rem;">PBKDF2-SHA-512-Hash</td><td style="padding:0.4rem 0.6rem;">Zugriffsprüfung</td></tr>
+                                    <tr style="border-bottom:1px solid var(--border-color);"><td style="padding:0.4rem 0.6rem;">Merkmale</td><td style="padding:0.4rem 0.6rem;">one_time, quick_share, has_password</td><td style="padding:0.4rem 0.6rem;">Funktionslogik</td></tr>
+                                    <tr><td style="padding:0.4rem 0.6rem;">Gesamtstatistik</td><td style="padding:0.4rem 0.6rem;">Anzahl Clips und Abrufe (keine Daten pro Person)</td><td style="padding:0.4rem 0.6rem;">Admin-Übersicht (dauerhaft)</td></tr>
+                                </tbody>
+                            </table>
+                            <p>Kein Konto nötig, kein Tracking, keine Tracking-Cookies. DSGVO-konform. Inhalte sind Ende-zu-Ende verschlüsselt: Selbst ein kompromittierter Server würde keinen Klartext preisgeben.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="limits">
+                        <span data-i18n="faq.q.limits">Are there any limits?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-limits">
+                        <div data-lang="en">
+                            <p>Yes, we have reasonable limits to ensure fair usage:</p>
+                            <ul>
+                                <li><strong>Text content size</strong> - Maximum 100,000 characters per clip</li>
+                                <li><strong>File size</strong> - Maximum 100MB per file</li>
+                                <li><strong>Expiration time</strong> - Between 5 minutes and 24 hours</li>
+                                <li><strong>Rate limiting</strong> - Multi-layered strategy with burst protection, API limits, and content-specific restrictions</li>
+                                <li><strong>Temporary IP processing</strong> - IP addresses are only processed in memory for rate limiting, not stored permanently</li>
+                                <li><strong>Access code length</strong> - Maximum 128 characters</li>
+                                <li><strong>Clip ID</strong> - 10 characters (Enhanced Security) or 6 characters (Quick Share)</li>
+                            </ul>
+                            <p>These limits help us maintain service quality and prevent abuse while ensuring fair usage for all users.</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <p>Ja, es gibt vernünftige Grenzen für eine faire Nutzung:</p>
+                            <ul>
+                                <li><strong>Textlänge</strong>: höchstens 100.000 Zeichen pro Clip</li>
+                                <li><strong>Dateigröße</strong>: höchstens 100 MB pro Datei</li>
+                                <li><strong>Ablaufzeit</strong>: zwischen 5 Minuten und 24 Stunden (mit Qopy Pro bis 30 Tage)</li>
+                                <li><strong>Ratenbegrenzung</strong>: mehrstufig mit Burst-Schutz, API-Limits und eigenen Limits je Funktion</li>
+                                <li><strong>IP-Verarbeitung nur kurzzeitig</strong>: IP-Adressen werden nur im Speicher verarbeitet, nicht dauerhaft gespeichert</li>
+                                <li><strong>Länge des Zugangscodes</strong>: höchstens 128 Zeichen</li>
+                                <li><strong>Clip-ID</strong>: 10 Zeichen (erweiterte Sicherheit) oder 6 Zeichen (Quick Share)</li>
+                            </ul>
+                            <p>Diese Grenzen sichern die Qualität des Dienstes, verhindern Missbrauch und sorgen für faire Nutzung für alle.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="encryption">
+                        <span data-i18n="faq.q.encryption">How does the encryption work?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-encryption">
+                        <div data-lang="en">
+                            <p><strong>Encryption implementation details:</strong></p>
+                            <ul>
+                                <li><strong>AES-256-GCM</strong> - Advanced encryption algorithm</li>
+                                <li><strong>Client-side processing</strong> - Encryption performed in browser, not on servers</li>
+                                <li><strong>Hybrid security system</strong>:
+                                    <ul>
+                                        <li><strong>URL secrets</strong> - High-entropy (256-bit) random secret in URL fragment (never sent to server)</li>
+                                        <li><strong>User access codes</strong> - User-defined access code for additional protection</li>
+                                        <li><strong>Combined secrets</strong> - Both secrets combined for enhanced security</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Zero-knowledge</strong> - Server cannot access plain text content</li>
+                                <li><strong>PBKDF2 key derivation</strong> - 600,000 iterations with per-clip random 256-bit salts</li>
+                                <li><strong>Automatic</strong> - No setup required, encryption happens seamlessly</li>
+                                <li><strong>No plaintext access code transmission</strong> - Only a PBKDF2-SHA-512 hash of your access code is sent to the server; the plaintext code never leaves your browser</li>
+                                <li><strong>Random IV</strong> - Cryptographically random 96-bit IV generated per encryption operation</li>
+                                <li><strong>Binary storage</strong> - Direct byte concatenation, stored as BYTEA for efficiency</li>
+                                <li><strong>Defense in depth</strong> - Access codes protected by URL secret</li>
+                                <li><strong>Quick Share mode</strong> - Same zero-knowledge encryption as Enhanced Security, with shorter 6-character codes and URL secrets for instant peer-to-peer sharing</li>
+                            </ul>
+                            <p><strong>How it works:</strong></p>
+                            <ol>
+                                <li>You type your content or select a file in the browser</li>
+                                <li>Qopy generates a high-entropy URL secret (256-bit for Enhanced Security, 31-bit for Quick Share)</li>
+                                <li>Your access code + URL secret are combined for encryption</li>
+                                <li>A random 256-bit salt and 96-bit IV are generated per clip</li>
+                                <li>Content is encrypted with AES-256-GCM using a PBKDF2-derived key (600,000 iterations)</li>
+                                <li>Encrypted data is stored using optimized byte concatenation (40% less overhead)</li>
+                                <li>Share URL includes the URL secret as fragment (e.g., /clip/abc123#x7y9z2...)</li>
+                                <li>Only encrypted data is stored in our database</li>
+                                <li>When someone retrieves the content, they need both URL secret + access code</li>
+                                <li>We never see the plain text at any point</li>
+                                <li>URL secrets are never sent to our servers (kept in URL fragment). Plaintext access codes never leave the browser — only a PBKDF2-SHA-512 hash is transmitted for access validation.</li>
+                            </ol>
+                            <p><strong>Enhanced Security Benefits:</strong></p>
+                            <ul>
+                                <li><strong>Brute force protection</strong> - Access codes protected by URL secret</li>
+                                <li><strong>URL-based access control</strong> - Complete URL required for content access</li>
+                                <li><strong>Defense in depth</strong> - Two-factor security: access code plus URL</li>
+                                <li><strong>Automatic generation</strong> - URL secrets generated automatically</li>
+                            </ul>
+                            <p><strong>Important:</strong> Client-side encryption available only through web interface. API calls transmit content as plaintext.</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <p><strong>Details zur Verschlüsselung:</strong></p>
+                            <ul>
+                                <li><strong>AES-256-GCM</strong>: moderner, authentifizierter Verschlüsselungsalgorithmus</li>
+                                <li><strong>Im Browser</strong>: verschlüsselt wird in deinem Browser, nicht auf unseren Servern</li>
+                                <li><strong>Hybrides Sicherheitssystem</strong>:
+                                    <ul>
+                                        <li><strong>URL-Geheimnis</strong>: zufälliges 256-Bit-Geheimnis im Fragment der URL (wird nie an den Server gesendet)</li>
+                                        <li><strong>Zugangscode</strong>: von dir gewählter Code für zusätzlichen Schutz</li>
+                                        <li><strong>Kombiniert</strong>: beide Geheimnisse zusammen ergeben den Schlüssel</li>
+                                    </ul>
+                                </li>
+                                <li><strong>Zero-Knowledge</strong>: der Server kann nicht auf Klartext zugreifen</li>
+                                <li><strong>PBKDF2-Schlüsselableitung</strong>: 600.000 Iterationen mit zufälligem 256-Bit-Salt pro Clip</li>
+                                <li><strong>Automatisch</strong>: keine Einrichtung nötig, die Verschlüsselung läuft im Hintergrund</li>
+                                <li><strong>Kein Zugangscode im Klartext</strong>: an den Server geht nur ein PBKDF2-SHA-512-Hash deines Codes; der Code selbst verlässt nie den Browser</li>
+                                <li><strong>Zufälliger IV</strong>: kryptografisch zufälliger 96-Bit-IV bei jeder Verschlüsselung</li>
+                                <li><strong>Binäre Speicherung</strong>: direkte Byte-Verkettung, gespeichert als BYTEA</li>
+                                <li><strong>Mehrschichtiger Schutz</strong>: Zugangscodes sind zusätzlich durch das URL-Geheimnis geschützt</li>
+                                <li><strong>Quick-Share-Modus</strong>: dieselbe Zero-Knowledge-Verschlüsselung wie bei erweiterter Sicherheit, mit kürzeren 6-stelligen Codes und URL-Geheimnissen</li>
+                            </ul>
+                            <p><strong>So funktioniert es:</strong></p>
+                            <ol>
+                                <li>Du gibst Text ein oder wählst eine Datei im Browser</li>
+                                <li>Qopy erzeugt ein zufälliges URL-Geheimnis (256 Bit bei erweiterter Sicherheit, 31 Bit bei Quick Share)</li>
+                                <li>Zugangscode und URL-Geheimnis werden für die Verschlüsselung kombiniert</li>
+                                <li>Pro Clip werden ein zufälliges 256-Bit-Salt und ein 96-Bit-IV erzeugt</li>
+                                <li>Der Inhalt wird mit AES-256-GCM und einem per PBKDF2 abgeleiteten Schlüssel (600.000 Iterationen) verschlüsselt</li>
+                                <li>Die verschlüsselten Daten werden platzsparend als Byte-Folge gespeichert (40 % weniger Overhead)</li>
+                                <li>Der Link enthält das URL-Geheimnis als Fragment (z. B. /clip/abc123#x7y9z2...)</li>
+                                <li>In unserer Datenbank liegen nur verschlüsselte Daten</li>
+                                <li>Wer den Inhalt abruft, braucht URL-Geheimnis und Zugangscode</li>
+                                <li>Wir sehen den Klartext zu keinem Zeitpunkt</li>
+                                <li>URL-Geheimnisse werden nie an unsere Server gesendet (sie stehen im Fragment). Zugangscodes verlassen nie den Browser, übertragen wird nur ein PBKDF2-SHA-512-Hash.</li>
+                            </ol>
+                            <p><strong>Vorteile der erweiterten Sicherheit:</strong></p>
+                            <ul>
+                                <li><strong>Schutz vor Brute Force</strong>: Zugangscodes sind durch das URL-Geheimnis geschützt</li>
+                                <li><strong>Zugriff nur per vollständigem Link</strong>: ohne die komplette URL kein Zugriff</li>
+                                <li><strong>Zwei Faktoren</strong>: Zugangscode plus URL</li>
+                                <li><strong>Automatisch</strong>: URL-Geheimnisse werden automatisch erzeugt</li>
+                            </ul>
+                            <p><strong>Wichtig:</strong> Die Verschlüsselung im Browser gibt es nur über die Weboberfläche (und die Qopy-CLI). Direkte API-Aufrufe übertragen Inhalte im Klartext.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="api-usage">
+                        <span data-i18n="faq.q.api-usage">Can I use Qopy via API?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-api-usage">
+                        <div data-lang="en">
+                            <p><strong>Yes! Qopy provides a complete REST API for programmatic access using a 3-step upload flow:</strong></p>
+
+                            <h4>Step 1: Initiate Upload (POST /api/upload/initiate)</h4>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/initiate  -H "Content-Type: application/json"  -d '{
+        "filename": "message.txt",
+        "filesize": 26,
+        "totalChunks": 1,
+        "expiration": "1hr",
+        "oneTime": false,
+        "hasPassword": false
+      }'</code></pre>
+
+                            <h4>Step 2: Upload Chunk (POST /api/upload/chunk/:uploadId/:chunkNumber)</h4>
+                            <p>Send the file as plaintext (no client-side encryption when using the API). Use the <code>uploadId</code> from step 1.</p>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/chunk/YOUR_UPLOAD_ID/0  -F "chunk=@message.txt"</code></pre>
+
+                            <h4>Step 3: Complete Upload (POST /api/upload/complete/:uploadId)</h4>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/complete/YOUR_UPLOAD_ID  -H "Content-Type: application/json"  -d '{}'</code></pre>
+
+                            <h4>Retrieving Clips</h4>
+                            <p>Use <code>GET /api/clip/:clipId</code> to get JSON (including <code>redirectTo</code> for the file URL). File download requires <strong>POST</strong> (GET /api/file/:clipId returns 410).</p>
+                            <pre><code># Get clip metadata
+    curl https://qopy.app/api/clip/X8K2M9/info
+
+    # Get clip (returns JSON with redirectTo for file content)
+    curl https://qopy.app/api/clip/X8K2M9
+
+    # Download file content (must use POST; optional body: {"accessCode": "<128-char-hex-hash>"} if protected — hash only, never plaintext)
+    curl -X POST https://qopy.app/api/file/X8K2M9  -H "Content-Type: application/json"  -d '{}'</code></pre>
+
+                            <h4>Upload Parameters:</h4>
+                            <ul>
+                                <li><strong>filename</strong> - Name of the file being uploaded</li>
+                                <li><strong>filesize</strong> - Size of the file in bytes</li>
+                                <li><strong>totalChunks</strong> - Number of chunks (1 for small files)</li>
+                                <li><strong>expiration</strong> - "5min", "15min", "30min", "1hr", "6hr", "24hr"</li>
+                                <li><strong>oneTime</strong> - Boolean, deletes clip after first access</li>
+                                <li><strong>hasPassword</strong> - Boolean, indicates if content is access code-protected</li>
+                                <li><strong>quickShare</strong> - Boolean, enables Quick Share mode (6-digit ID, 5min expiry)</li>
+                            </ul>
+
+                            <h4>Response Format (from /api/upload/complete):</h4>
+                            <pre><code>{
+      "success": true,
+      "clipId": "X8K2M9R4TL",
+      "url": "https://qopy.app/clip/X8K2M9R4TL",
+      "expiresAt": 1703123456789,
+      "oneTime": false
+    }</code></pre>
+
+                            <h4>Important Security Note:</h4>
+                            <p><strong>Client-side encryption is only available through the web interface.</strong> When using the API directly (e.g., with curl), content is sent as plaintext to the server.</p>
+
+                            <ul>
+                                <li><strong>Web interface</strong> - True client-side encryption (content encrypted in browser)</li>
+                                <li><strong>Direct API calls</strong> - No client-side encryption (content sent as plaintext)</li>
+                            </ul>
+
+                            <p><strong>For maximum security, always use the web interface at <a href="https://qopy.app" target="_blank">qopy.app</a> for client-side encryption.</strong></p>
+
+                            <h4>Other API Notes:</h4>
+                            <ul>
+                                <li><strong>Rate limiting</strong> - API endpoints are subject to the same rate limiting as the web interface</li>
+                                <li><strong>Validation</strong> - All inputs are validated and sanitized</li>
+                                <li><strong>No authentication</strong> - No API keys required, but rate limits apply per IP</li>
+                                <li><strong>Multipart uploads</strong> - Chunk uploads use multipart/form-data; initiate and complete use JSON</li>
+                            </ul>
+
+                            <p><strong>Perfect for:</strong> Automation scripts, integrations, mobile apps, and programmatic content sharing!</p>
+
+                            <h4>Test the API with the included script</h4>
+                            <p>From the Qopy repo you can run a full store-and-retrieve test against qopy.app or your own server:</p>
+                            <pre><code>./scripts/test-api-curl.sh https://qopy.app</code></pre>
+                            <p>The script uses curl for all HTTP calls: it uploads plaintext "Hello from Qopy API test", then retrieves it and verifies the content matches. Requires <code>curl</code> and <code>node</code> (for JSON parsing).</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <p><strong>Ja! Qopy bietet eine vollständige REST-API mit einem Upload in drei Schritten:</strong></p>
+
+                            <h4>Schritt 1: Upload starten (POST /api/upload/initiate)</h4>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/initiate  -H "Content-Type: application/json"  -d '{
+                                "filename": "message.txt",
+                                "filesize": 26,
+                                "totalChunks": 1,
+                                "expiration": "1hr",
+                                "oneTime": false,
+                                "hasPassword": false
+                              }'</code></pre>
+
+                            <h4>Schritt 2: Block hochladen (POST /api/upload/chunk/:uploadId/:chunkNumber)</h4>
+                            <p>Sende die Datei im Klartext (bei der API gibt es keine Verschlüsselung im Browser). Nutze die <code>uploadId</code> aus Schritt 1.</p>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/chunk/YOUR_UPLOAD_ID/0  -F "chunk=@message.txt"</code></pre>
+
+                            <h4>Schritt 3: Upload abschließen (POST /api/upload/complete/:uploadId)</h4>
+                            <pre><code>curl -X POST https://qopy.app/api/upload/complete/YOUR_UPLOAD_ID  -H "Content-Type: application/json"  -d '{}'</code></pre>
+
+                            <h4>Clips abrufen</h4>
+                            <p>Mit <code>GET /api/clip/:clipId</code> bekommst du JSON (inklusive <code>redirectTo</code> für die Datei-URL). Der Datei-Download braucht <strong>POST</strong> (GET /api/file/:clipId liefert 410).</p>
+                            <pre><code># Metadaten abrufen
+                            curl https://qopy.app/api/clip/X8K2M9/info
+
+                            # Clip abrufen (JSON mit redirectTo für den Dateiinhalt)
+                            curl https://qopy.app/api/clip/X8K2M9
+
+                            # Datei herunterladen (nur per POST; optional {"accessCode": "&lt;128-stelliger Hex-Hash&gt;"} bei Schutz, nur der Hash, nie der Klartext)
+                            curl -X POST https://qopy.app/api/file/X8K2M9  -H "Content-Type: application/json"  -d '{}'</code></pre>
+
+                            <h4>Upload-Parameter:</h4>
+                            <ul>
+                                <li><strong>filename</strong>: Name der hochgeladenen Datei</li>
+                                <li><strong>filesize</strong>: Dateigröße in Bytes</li>
+                                <li><strong>totalChunks</strong>: Anzahl der Blöcke (1 bei kleinen Dateien)</li>
+                                <li><strong>expiration</strong>: "5min", "15min", "30min", "1hr", "6hr", "24hr"</li>
+                                <li><strong>oneTime</strong>: Boolean, löscht den Clip nach dem ersten Abruf</li>
+                                <li><strong>hasPassword</strong>: Boolean, gibt an, ob der Inhalt per Zugangscode geschützt ist</li>
+                                <li><strong>quickShare</strong>: Boolean, aktiviert den Quick-Share-Modus (6-stellige ID, 5 Min. gültig)</li>
+                            </ul>
+
+                            <h4>Antwortformat (von /api/upload/complete):</h4>
+                            <pre><code>{
+                              "success": true,
+                              "clipId": "X8K2M9R4TL",
+                              "url": "https://qopy.app/clip/X8K2M9R4TL",
+                              "expiresAt": 1703123456789,
+                              "oneTime": false
+                            }</code></pre>
+
+                            <h4>Wichtiger Sicherheitshinweis:</h4>
+                            <p><strong>Die Verschlüsselung im Browser gibt es nur über die Weboberfläche.</strong> Bei direkten API-Aufrufen (z. B. mit curl) wird der Inhalt im Klartext an den Server gesendet.</p>
+
+                            <ul>
+                                <li><strong>Weboberfläche</strong>: echte Verschlüsselung im Browser</li>
+                                <li><strong>Direkte API-Aufrufe</strong>: keine Verschlüsselung (Inhalt geht im Klartext an den Server)</li>
+                            </ul>
+
+                            <p><strong>Für maximale Sicherheit nutze die Weboberfläche auf <a href="https://qopy.app" target="_blank">qopy.app</a> oder die Qopy-CLI (<code>npm i -g qopy-cli</code>), die genauso verschlüsselt.</strong></p>
+
+                            <h4>Weitere Hinweise zur API:</h4>
+                            <ul>
+                                <li><strong>Ratenbegrenzung</strong>: für die API gelten dieselben Limits wie für die Weboberfläche</li>
+                                <li><strong>Validierung</strong>: alle Eingaben werden geprüft und bereinigt</li>
+                                <li><strong>Keine Authentifizierung</strong>: keine API-Schlüssel nötig, die Limits gelten pro IP</li>
+                                <li><strong>Multipart-Uploads</strong>: Blöcke werden als multipart/form-data hochgeladen; Start und Abschluss nutzen JSON</li>
+                            </ul>
+
+                            <p><strong>Ideal für:</strong> Automatisierung, Integrationen, mobile Apps und das Teilen per Skript.</p>
+
+                            <h4>API mit dem mitgelieferten Skript testen</h4>
+                            <p>Aus dem Qopy-Repository kannst du einen vollständigen Speicher- und Abruftest gegen qopy.app oder deinen eigenen Server laufen lassen:</p>
+                            <pre><code>./scripts/test-api-curl.sh https://qopy.app</code></pre>
+                            <p>Das Skript nutzt curl für alle HTTP-Aufrufe: Es lädt den Klartext "Hello from Qopy API test" hoch, ruft ihn wieder ab und prüft, ob der Inhalt übereinstimmt. Benötigt <code>curl</code> und <code>node</code> (für das JSON-Parsing).</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="why-qopy">
+                        <span data-i18n="faq.q.why-qopy">Why was Qopy created?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-why-qopy">
+                        <div data-lang="en">
+                            <p>Qopy was born out of a simple, everyday frustration: there was no truly secure, free, and easy way to transfer text and files between different devices and platforms.</p>
+
+                            <p>As a hobby developer, I constantly found myself needing to share things between my Android phone and a Mac, copy a snippet from Windows to an iPhone, or quickly send a link or password to a friend during a call. Every existing solution either required accounts, lacked encryption, was riddled with ads, or simply didn't work well across all platforms.</p>
+
+                            <p><strong>Common use cases that inspired Qopy:</strong></p>
+                            <ul>
+                                <li>Transferring text, links, or code snippets between Android and iPhone</li>
+                                <li>Sharing files between Mac and Windows without cloud accounts</li>
+                                <li>Quickly sending a WiFi password or address to a friend during a call</li>
+                                <li>Sharing sensitive information like login credentials with family</li>
+                                <li>Moving content between your phone and computer at work</li>
+                                <li>Sending code snippets or config files to colleagues</li>
+                            </ul>
+
+                            <p>I wanted a solution that is <strong>100% secure with real encryption</strong>, built on a <strong>zero-knowledge architecture</strong> where even the server cannot read your content, with <strong>fully open-source code</strong> so anyone can verify the security claims. On top of that, it had to work on <strong>any device with a browser</strong>, require <strong>no accounts or installations</strong>, and be <strong>completely free to use</strong>. Since nothing like that existed, I built it myself.</p>
+
+                            <p>Qopy is and always will be a passion project — built by a developer who needed it, for everyone who needs it too.</p>
+
+                        </div>
+                        <div data-lang="de">
+                            <p>Qopy entstand aus einem alltäglichen Ärgernis: Es gab keinen wirklich sicheren, kostenlosen und einfachen Weg, Texte und Dateien zwischen verschiedenen Geräten und Plattformen zu übertragen.</p>
+
+                            <p>Als Freizeit-Programmierer:in wollte ich ständig etwas vom Android-Handy auf den Mac bringen, einen Schnipsel von Windows aufs iPhone kopieren oder während eines Anrufs schnell einen Link oder ein Passwort an jemanden schicken. Jede vorhandene Lösung brauchte ein Konto, hatte keine Verschlüsselung, war voller Werbung oder lief nicht gut auf allen Plattformen.</p>
+
+                            <p><strong>Typische Fälle, die zu Qopy geführt haben:</strong></p>
+                            <ul>
+                                <li>Texte, Links oder Code zwischen Android und iPhone übertragen</li>
+                                <li>Dateien zwischen Mac und Windows teilen, ohne Cloud-Konto</li>
+                                <li>Während eines Anrufs schnell das WLAN-Passwort oder eine Adresse schicken</li>
+                                <li>Sensible Daten wie Zugangsdaten mit der Familie teilen</li>
+                                <li>Inhalte bei der Arbeit zwischen Handy und Computer verschieben</li>
+                                <li>Code-Schnipsel oder Konfigurationsdateien an Kolleginnen und Kollegen senden</li>
+                            </ul>
+
+                            <p>Ich wollte eine Lösung, die <strong>mit echter Verschlüsselung sicher</strong> ist, auf einer <strong>Zero-Knowledge-Architektur</strong> beruht, bei der selbst der Server nichts lesen kann, und deren <strong>Code komplett offen</strong> ist, damit jede und jeder die Sicherheitsversprechen prüfen kann. Außerdem sollte sie auf <strong>jedem Gerät mit Browser</strong> laufen, <strong>kein Konto und keine Installation</strong> brauchen und <strong>kostenlos nutzbar</strong> sein. Weil es so etwas nicht gab, habe ich es selbst gebaut.</p>
+
+                            <p>Qopy ist und bleibt ein Herzensprojekt: gebaut von jemandem, der es selbst brauchte, für alle, die es auch brauchen.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" data-faq="vs-pastebin">
+                        <span data-i18n="faq.q.vs-pastebin">How does Qopy compare to Pastebin?</span>
+                        <span class="faq-icon">+</span>
+                    </button>
+                    <div class="faq-answer" id="faq-vs-pastebin">
+                        <div data-lang="en">
+                            <p><strong>Technical comparison between Qopy and Pastebin:</strong></p>
+
+                            <div class="comparison-table">
+                                <div class="comparison-header">
+                                    <div class="feature-col">Feature</div>
+                                    <div class="qopy-col">Qopy</div>
+                                    <div class="pastebin-col">Pastebin</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Privacy & Security</div>
+                                    <div class="qopy-col">Enterprise-grade client-side encryption, zero-knowledge, hybrid security</div>
+                                    <div class="pastebin-col">No encryption, permanent storage, IP tracking</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">User Experience</div>
+                                    <div class="qopy-col">No registration, instant sharing</div>
+                                    <div class="pastebin-col">Account required for features</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Mobile Experience</div>
+                                    <div class="qopy-col">QR codes, responsive design</div>
+                                    <div class="pastebin-col">Poor mobile interface</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Content Expiration</div>
+                                    <div class="qopy-col">Guaranteed auto-deletion</div>
+                                    <div class="pastebin-col">Manual deletion, may persist</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Ads & Monetization</div>
+                                    <div class="qopy-col">Completely ad-free</div>
+                                    <div class="pastebin-col">Intrusive advertisements</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Modern Features</div>
+                                    <div class="qopy-col">Enterprise-grade encryption, Quick Share mode, hybrid security, QR codes</div>
+                                    <div class="pastebin-col">No encryption, limited security options</div>
+                                </div>
+
+                                <div class="comparison-row">
+                                    <div class="feature-col">Interface Design</div>
+                                    <div class="qopy-col">Modern, clean UI</div>
+                                    <div class="pastebin-col">Outdated, cluttered design</div>
+                                </div>
+                            </div>
+
+                            <p><strong>Technical advantages:</strong></p>
+                            <ul>
+                                <li><strong>Simplified workflow</strong> - Share text without registration</li>
+                                <li><strong>Enterprise-grade encryption</strong> - Client-side AES-256-GCM encryption</li>  
+                                <li><strong>Zero-knowledge architecture</strong> - Server cannot access plain text content</li>
+                                <li><strong>Quick Share mode</strong> - 6-character codes with zero-knowledge encryption for instant sharing</li>
+                                <li><strong>Enhanced security</strong> - 10-character codes with URL secrets for sensitive content</li>
+                                <li><strong>Mobile-optimized</strong> - QR codes and responsive design</li>
+                                <li><strong>Ad-free interface</strong> - No advertisements or tracking</li>
+                                <li><strong>Performance-optimized</strong> - Instant sharing with auto-retrieval and keyboard shortcuts</li>
+                            </ul>
+
+                        </div>
+                        <div data-lang="de">
+                            <p><strong>Technischer Vergleich zwischen Qopy und Pastebin:</strong></p>
+                            <div class="comparison-table">
+                                <div class="comparison-header">
+                                    <div class="feature-col">Merkmal</div>
+                                    <div class="qopy-col">Qopy</div>
+                                    <div class="pastebin-col">Pastebin</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Datenschutz &amp; Sicherheit</div>
+                                    <div class="qopy-col">Verschlüsselung im Browser, Zero-Knowledge, hybride Sicherheit</div>
+                                    <div class="pastebin-col">Keine Verschlüsselung, dauerhafte Speicherung, IP-Tracking</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Bedienung</div>
+                                    <div class="qopy-col">Keine Registrierung, sofort teilen</div>
+                                    <div class="pastebin-col">Konto für viele Funktionen nötig</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Mobil</div>
+                                    <div class="qopy-col">QR-Codes, responsives Design</div>
+                                    <div class="pastebin-col">Schwache mobile Oberfläche</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Ablauf von Inhalten</div>
+                                    <div class="qopy-col">Garantierte automatische Löschung</div>
+                                    <div class="pastebin-col">Manuelles Löschen, Inhalte bleiben oft bestehen</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Werbung</div>
+                                    <div class="qopy-col">Komplett werbefrei</div>
+                                    <div class="pastebin-col">Aufdringliche Werbung</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Moderne Funktionen</div>
+                                    <div class="qopy-col">Starke Verschlüsselung, Quick Share, hybride Sicherheit, QR-Codes</div>
+                                    <div class="pastebin-col">Keine Verschlüsselung, wenige Sicherheitsoptionen</div>
+                                </div>
+                                <div class="comparison-row">
+                                    <div class="feature-col">Oberfläche</div>
+                                    <div class="qopy-col">Modern und aufgeräumt</div>
+                                    <div class="pastebin-col">Veraltet und überladen</div>
+                                </div>
+                            </div>
+
+                            <p><strong>Technische Vorteile:</strong></p>
+                            <ul>
+                                <li><strong>Einfacher Ablauf</strong>: Text teilen ohne Registrierung</li>
+                                <li><strong>Starke Verschlüsselung</strong>: AES-256-GCM im Browser</li>
+                                <li><strong>Zero-Knowledge-Architektur</strong>: der Server kann keinen Klartext lesen</li>
+                                <li><strong>Quick-Share-Modus</strong>: 6-stellige Codes mit Zero-Knowledge-Verschlüsselung für schnelles Teilen</li>
+                                <li><strong>Erweiterte Sicherheit</strong>: 10-stellige Codes mit URL-Geheimnis für sensible Inhalte</li>
+                                <li><strong>Fürs Handy gemacht</strong>: QR-Codes und responsives Design</li>
+                                <li><strong>Werbefrei</strong>: keine Werbung, kein Tracking</li>
+                                <li><strong>Schnell</strong>: sofort teilen, automatischer Abruf und Tastenkürzel</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- File Sharing Tab -->
+        <main id="file-section" class="section">
+            <div class="form-container">
+                <!-- File Upload Zone -->
+                <div class="file-upload-zone" id="file-drop-zone">
+                    <div class="upload-icon"></div>
+                    <h3 data-i18n="file.drop.title">Drop file here or click to select</h3>
+                    <p data-i18n="file.drop.max">Maximum file size: 100MB</p>
+                    <p data-i18n="file.drop.types">All file types supported</p>
+                    <input type="file" id="file-input" style="display: none;" accept="*/*" aria-label="Select file to upload" data-i18n-attr="aria-label:file.input.label">
+                </div>
+
+                <!-- File Info Display -->
+                <div class="file-info-container" id="file-info-container" style="display: none;">
+                    <div class="file-info-card">
+                        <div class="file-icon"></div>
+                        <div class="file-details">
+                            <div class="file-name" id="selected-file-name">document.pdf</div>
+                            <div class="file-size" id="selected-file-size">15.2 MB</div>
+                            <div class="file-type" id="selected-file-type">PDF Document</div>
+                        </div>
+                        <button id="file-reset-button" class="secondary-button" data-i18n="file.reset">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Upload Controls -->
+                <div class="file-upload-controls" id="file-upload-controls" style="display: none;">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="file-expiration" class="label" data-i18n="index.expires_in">Expires in:</label>
+                            <select id="file-expiration" class="select">
+                                <option value="5min" data-i18n="exp.5min">5 minutes</option>
+                                <option value="15min" data-i18n="exp.15min">15 minutes</option>
+                                <option value="30min" selected data-i18n="exp.30min">30 minutes</option>
+                                <option value="1hr" data-i18n="exp.1hr">1 hour</option>
+                                <option value="6hr" data-i18n="exp.6hr">6 hours</option>
+                                <option value="24hr" data-i18n="exp.24hr">24 hours</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="file-one-time-checkbox">
+                                <span class="checkmark"></span>
+                                <span data-i18n="file.onetime">Self-destruct after first download</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="file-password-checkbox">
+                                <span class="checkmark"></span>
+                                <span data-i18n="file.require_code">Require access code (additional protection)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row" id="file-password-section" style="display: none;">
+                        <div class="input-group">
+                            <label for="file-password-input" class="label" data-i18n="common.access_code">Access Code:</label>
+                            <input 
+                                type="password" 
+                                id="file-password-input" 
+                                placeholder="Enter access code for additional protection..."
+                                data-i18n-attr="placeholder:file.password.placeholder"
+                                maxlength="128"
+                                autocomplete="new-password"
+                                class="input"
+                            >
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="file-upload-button" class="primary-button" data-i18n="file.upload">
+                            Upload File
+                        </button>
+                        <button id="cancel-upload-button" class="secondary-button" style="display: none;" data-i18n="common.cancel">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Upload Progress -->
+                <div class="upload-progress-container" id="upload-progress-container" style="display: none;">
+                    <div class="progress-info">
+                        <div class="progress-text" id="upload-progress-text" data-i18n="file.preparing">Preparing upload...</div>
+                        <div class="progress-percentage" id="upload-progress-percentage">0%</div>
+                    </div>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="upload-progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-actions">
+                        <button id="cancel-upload-button-progress" class="secondary-button" data-i18n="file.cancel_upload">
+                            Cancel Upload
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Retrieve Tab -->
+        <main id="retrieve-section" class="section">
+            <div class="form-container">
+                <div class="input-group">
+                    <input
+                        type="text"
+                        id="clip-id-input"
+                        placeholder="Enter clip ID (6 or 10 characters, e.g. X8K2M9 or X8K2M9N4P7)"
+                        maxlength="10"
+                        style="text-transform: uppercase;"
+                        pattern="[A-Z0-9]*"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="characters"
+                        class="input"
+                        aria-label="Clip ID"
+                        data-i18n-attr="placeholder:retrieve.id.placeholder; aria-label:retrieve.id.label"
+                    >
+                </div>
+
+                <div id="password-section" class="input-group hidden">
+                    <label for="retrieve-password-input" class="label" data-i18n="common.access_code">Access Code:</label>
+                    <input
+                        type="password"
+                        id="retrieve-password-input"
+                        placeholder="Enter access code"
+                        data-i18n-attr="placeholder:retrieve.code.placeholder"
+                        maxlength="128"
+                        class="input"
+                    >
+                </div>
+
+                <div id="quick-share-secret-section" class="input-group hidden">
+                    <label for="quick-share-secret-input" class="label" data-i18n="retrieve.qs.label">Quick Share Secret:</label>
+                    <input
+                        type="text"
+                        id="quick-share-secret-input"
+                        placeholder="Enter 6-character secret"
+                        data-i18n-attr="placeholder:retrieve.qs.placeholder"
+                        maxlength="6"
+                        style="text-transform: uppercase;"
+                        pattern="[A-Z0-9]*"
+                        autocomplete="off"
+                        autocorrect="off"
+                        autocapitalize="characters"
+                        class="input"
+                    >
+                </div>
+
+                                        <button id="retrieve-button" class="primary-button" data-i18n="retrieve.button">
+                    Retrieve Content
+                </button>
+
+                <div id="retrieve-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p data-i18n="retrieve.loading">Retrieving your content...</p>
+                </div>
+
+                <div id="content-result" class="result-container hidden">
+                    <div class="content-actions">
+                                            <button id="new-paste-button" class="new-paste-button" data-i18n="retrieve.new">
+                        Create New Paste
+                    </button>
+                        <button id="copy-content-button" class="copy-button" data-i18n="retrieve.copy">Copy Content</button>
+                    </div>
+                    <div class="content-display">
+                        <pre id="retrieved-content"></pre>
+                    </div>
+                    <div class="content-info">
+                        <p><span data-i18n="common.created">Created:</span> <span id="created-time"></span></p>
+                        <p><span data-i18n="common.expires">Expires:</span> <span id="expires-time"></span></p>
+                        <p id="one-time-notice" class="warning hidden" data-i18n="retrieve.onetime_notice">This was a one-time clip and has been destroyed</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Success Modal (Global) -->
+        <div id="success-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Share link created" data-i18n-attr="aria-label:modal.label">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3 data-i18n="modal.title">Link Created Successfully!</h3>
+                    <button id="close-modal" class="close-button" aria-label="Close dialog" data-i18n-attr="aria-label:modal.close">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="result-section">
+                        <p id="success-message" class="success-message" data-i18n="modal.success">Your secure link is ready.</p>
+                    </div>
+                    
+                    <div class="result-section">
+                        <label for="share-url" class="label" data-i18n="modal.url">Share URL:</label>
+                        <div class="copy-container">
+                            <input type="text" id="share-url" readonly class="copy-input">
+                            <button id="copy-url-button" class="copy-button" data-i18n="common.copy">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="result-section" id="clip-id-section" style="display: none;">
+                        <label for="clip-id" class="label" data-i18n="modal.clipid">Clip ID:</label>
+                        <div class="copy-container">
+                            <input type="text" id="clip-id" readonly class="copy-input">
+                            <button id="copy-id-button" class="copy-button" data-i18n="common.copy">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="result-section" id="verbal-code-section" style="display: none;">
+                        <label class="label" data-i18n="modal.verbal">Verbal Code (for sharing by voice):</label>
+                        <div class="copy-container">
+                            <span id="verbal-code-display" style="font-size: 1.4em; font-weight: bold; letter-spacing: 2px; font-family: monospace; padding: 8px 12px; display: inline-block;"></span>
+                            <button id="copy-verbal-button" class="copy-button" data-i18n="common.copy">Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="result-section">
+                        <label class="label" data-i18n="modal.qr">QR Code for mobile sharing:</label>
+                        <div class="qr-container">
+                            <img id="qr-code" alt="QR Code" data-i18n-attr="alt:modal.qr_alt" class="qr-image">
+                        </div>
+                    </div>
+
+                    <div class="expiry-info">
+                        <p><span data-i18n="common.expires">Expires:</span> <span id="expiry-time"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+    <footer>
+        <p data-i18n="footer.tagline">No logs, no tracking, auto-expires. Your privacy is protected.</p>
+        <p data-i18n="footer.built">Built for secure, anonymous text and file sharing</p>
+        <p class="hosting-note"><span data-i18n="footer.hosted">Hosted in Germany on</span> <a href="https://helfinity.cloud" target="_blank" rel="noopener">Helfinity Cloud</a></p>
+        <div class="legal-links">
+            <a href="/features.html" data-i18n="footer.features">Features</a>
+            <span class="separator">|</span>
+            <a href="/legal.html" data-i18n="footer.legal">Legal</a>
+            <span class="separator">|</span>
+            <a href="/privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="/terms.html" data-i18n="footer.terms">Terms of Service</a>
+            <span class="separator">|</span>
+            <a href="/licensing.html" data-i18n="footer.licensing">Licensing</a>
+            <span class="separator">|</span>
+            <a href="https://github.com/helfinity/qopy.git" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+
+    <script defer src="/qrcode.min.js"></script>
+    <script defer src="/js/crypto/EncryptionService.js"></script>
+    <script defer src="/js/standalone/ErrorMessages.js"></script>
+    <script defer src="/js/standalone/UIHelpers.js"></script>
+    <script defer src="/script.js"></script>
+    <script defer src="/file-upload.js"></script>
+    <script defer src="/js/pro-features.js"></script>
+
+    <!-- Privacy Notice Banner -->
+    <div id="privacy-notice" class="privacy-notice">
+        <div class="privacy-content">
+            <div class="privacy-info">
+                <span class="privacy-icon"></span>
+                <div class="privacy-text">
+                    <span data-i18n-html="banner.text"><strong>Privacy First:</strong> Qopy uses <strong>zero tracking</strong> and no cookies (only a login cookie if you sign in to an account). Your data is automatically deleted after expiration. By using Qopy, you agree to our 
+                    <a href="/terms.html" target="_blank">Terms of Service</a>, 
+                    <a href="/privacy.html" target="_blank">Privacy Policy</a>, 
+                    <a href="/legal.html" target="_blank">Legal Notice</a>, and
+                    <a href="/licensing.html" target="_blank">Licensing</a>.</span>
+                </div>
+            </div>
+            <button id="privacy-dismiss" class="privacy-dismiss" aria-label="Dismiss privacy notice" data-i18n-attr="aria-label:banner.dismiss">
+                <span>×</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="error-toast" class="hidden" role="alert">
+        <button class="toast-close" aria-label="Dismiss error notification" data-i18n-attr="aria-label:toast.dismiss.error">×</button>
+        <p class="toast-message" id="error-message">Error message</p>
+    </div>
+
+    <div id="info-toast" class="hidden" role="status">
+        <button class="toast-close" aria-label="Dismiss info notification" data-i18n-attr="aria-label:toast.dismiss.info">×</button>
+        <p class="toast-message" id="info-message">Info message</p>
+    </div>
+
+    <div id="success-toast" class="hidden" role="status">
+        <button class="toast-close" aria-label="Dismiss success notification" data-i18n-attr="aria-label:toast.dismiss.success">×</button>
+        <p class="toast-message" id="success-toast-message">Success message</p>
+    </div>
+</body>
+</html> 

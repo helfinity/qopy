@@ -1,0 +1,13 @@
+Web fonts bundled with Qopy
+===========================
+
+Fraunces        — © The Fraunces Project Authors
+                  https://github.com/undercasetype/Fraunces
+Hanken Grotesk  — © 2021 The Hanken Grotesk Project Authors
+                  https://github.com/Hanken-Design/Hanken-Grotesk
+
+Both are licensed under the SIL Open Font License, Version 1.1.
+See: https://openfontlicense.org
+
+Files are the latin subset (covers German umlauts ä ö ü ß) as variable
+woff2 fonts, self-hosted to avoid third-party requests (privacy + CSP).

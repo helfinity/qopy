@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de" data-i18n-title="ch.title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Meine Geräte – Qopy</title>
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+    <link rel="stylesheet" href="/channel.css">
+</head>
+<body>
+    <header class="acc-top">
+        <a class="acc-brand" href="/" aria-label="Qopy Startseite" data-i18n-attr="aria-label:acc.home">
+            <span class="acc-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg></span>
+            Qopy
+        </a>
+        <span class="acc-top-right"><span data-lang-switch></span><a class="acc-top-link" href="/account" data-i18n="acc.top.account">Mein Konto</a></span>
+    </header>
+
+    <main class="acc ch">
+
+        <section class="acc-card" id="view-login" hidden>
+            <h1 data-i18n="ch.h1">Geräte-Kanal</h1>
+            <p class="acc-muted" data-i18n="ch.login.lead">Melde dich auf all deinen Geräten an und schick dir Texte und Dateien mit kurzen Codes hin und her, Ende-zu-Ende verschlüsselt.</p>
+            <a class="acc-btn" id="login-link" href="/account?next=/devices" data-i18n="ch.login.btn">Anmelden</a>
+        </section>
+
+        <section class="acc-card" id="view-pro" hidden>
+            <h1 data-i18n="ch.h1">Geräte-Kanal</h1>
+            <p class="acc-muted" data-i18n-html="ch.pro.lead">Der Geräte-Kanal ist Teil von Qopy Pro (10 €/Jahr): Texte und Dateien mit kurzen Codes wie <strong>K7Q2</strong> zwischen deinen Geräten und dem Terminal verschicken.</p>
+            <a class="acc-btn" href="/account" data-i18n="ch.pro.btn">Qopy Pro holen</a>
+        </section>
+
+        <section class="acc-card" id="view-setup" hidden>
+            <h1 data-i18n="ch.setup.h1">Geräte-Kanal einrichten</h1>
+            <p class="acc-muted" data-i18n="ch.setup.lead">Dieser Browser erzeugt einen geheimen Kanal-Schlüssel. Er verlässt nie deine Geräte: Der Server speichert nur verschlüsselte Daten.</p>
+            <button type="button" class="acc-btn" id="setup-btn" data-i18n="ch.setup.btn">Kanal einrichten</button>
+        </section>
+
+        <section class="acc-card" id="view-pair" hidden>
+            <h1 data-i18n="ch.pair.h1">Dieses Gerät koppeln</h1>
+            <p class="acc-muted" data-i18n-html="ch.pair.lead">Öffne auf einem schon gekoppelten Gerät „Gerät hinzufügen“ und scanne den QR-Code, oder gib hier den Kopplungscode ein (im Terminal: <code>qopy pair --show</code>).</p>
+            <form id="pair-form" novalidate>
+                <label for="pair-code" data-i18n="ch.pair.code">Kopplungscode</label>
+                <input id="pair-code" autocomplete="off" spellcheck="false" placeholder="QP-XXXX-XXXX-…">
+                <label for="pair-name" data-i18n="ch.pair.name">Name für dieses Gerät</label>
+                <input id="pair-name" maxlength="80" placeholder="z. B. Laptop Firefox" data-i18n-attr="placeholder:ch.pair.name_ph">
+                <button type="submit" class="acc-btn" data-i18n="ch.pair.btn">Koppeln</button>
+            </form>
+            <details class="ch-danger">
+                <summary data-i18n="ch.reset.summary">Kein gekoppeltes Gerät mehr?</summary>
+                <p class="acc-muted" data-i18n="ch.reset.lead">Dann kannst du den Kanal zurücksetzen. Alle Geräte werden entkoppelt und alle Inhalte im Kanal gelöscht.</p>
+                <button type="button" class="acc-btn acc-btn-ghost" id="reset-btn" data-i18n="ch.reset.btn">Kanal zurücksetzen</button>
+            </details>
+        </section>
+
+        <section id="view-channel" hidden>
+            <div class="acc-card">
+                <h1 data-i18n="ch.send.h1">Senden</h1>
+                <form id="send-form" novalidate>
+                    <label for="send-text" data-i18n="ch.send.text">Text</label>
+                    <textarea id="send-text" rows="4" placeholder="Text, Passwort, Link …" data-i18n-attr="placeholder:ch.send.text_ph"></textarea>
+                    <label for="send-file" data-i18n="ch.send.file">oder Datei</label>
+                    <input id="send-file" type="file">
+                    <div class="ch-row">
+                        <select id="send-expire" aria-label="Ablaufzeit" data-i18n-attr="aria-label:ch.send.expire">
+                            <option value="15min" data-i18n="exp.15min">15 Minuten</option>
+                            <option value="1hr" data-i18n="exp.1hr">1 Stunde</option>
+                            <option value="24hr" selected data-i18n="exp.24hr">24 Stunden</option>
+                            <option value="7d" data-i18n="exp.7d_plain">7 Tage</option>
+                        </select>
+                        <label class="ch-check"><input type="checkbox" id="send-once"> <span data-i18n="ch.send.once">nach Abruf löschen</span></label>
+                    </div>
+                    <button type="submit" class="acc-btn" id="send-btn" data-i18n="ch.send.btn">An meine Geräte senden</button>
+                </form>
+                <div class="ch-result" id="send-result" hidden>
+                    <span class="acc-muted" data-i18n="ch.send.code">Code</span>
+                    <strong class="ch-big-code" id="send-code"></strong>
+                    <span class="acc-muted" id="send-hint"></span>
+                </div>
+            </div>
+
+            <div class="acc-card">
+                <div class="acc-head">
+                    <h1 data-i18n="ch.recv.h1">Empfangen</h1>
+                    <form id="get-form" class="ch-inline" novalidate>
+                        <input id="get-code" class="ch-code-input" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="CODE" aria-label="Code">
+                        <button type="submit" class="acc-btn" data-i18n="ch.recv.open">Öffnen</button>
+                    </form>
+                </div>
+                <ul class="ch-list" id="inbox"></ul>
+                <div class="ch-received" id="received" hidden>
+                    <pre id="received-text"></pre>
+                    <div class="ch-row">
+                        <button type="button" class="acc-btn" id="copy-btn" data-i18n="common.copy_short">Kopieren</button>
+                        <button type="button" class="acc-btn acc-btn-ghost acc-btn-neutral" id="close-received" data-i18n="ch.recv.close">Schließen</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="acc-card">
+                <div class="acc-head">
+                    <h1 data-i18n="ch.dev.h1">Geräte</h1>
+                    <button type="button" class="acc-btn acc-btn-ghost acc-btn-neutral acc-btn-sm" id="add-device-btn" data-i18n="ch.dev.add">Gerät hinzufügen</button>
+                </div>
+                <div class="ch-pairing" id="pairing" hidden>
+                    <p class="acc-muted" data-i18n-html="ch.dev.pair_lead">Scanne den QR-Code mit dem neuen Gerät (dort anmelden) oder gib den Code ein. Im Terminal: <code>qopy login</code>, dann <code>qopy pair CODE</code>.</p>
+                    <div id="pair-qr" class="ch-qr"></div>
+                    <code class="ch-pair-code" id="pair-code-show"></code>
+                    <p class="acc-note is-err" data-i18n="ch.dev.warn">Wer diesen Code hat und in dein Konto kommt, kann deinen Kanal lesen. Gib ihn nicht weiter.</p>
+                </div>
+                <ul class="ch-list" id="devices"></ul>
+            </div>
+        </section>
+        <p class="acc-note" id="note" role="status" aria-live="polite"></p>
+        <p class="acc-foot">Ende-zu-Ende verschlüsselt (AES-256-GCM, rein symmetrisch). Der Code ist nur eine Nummer in deinem Konto: Ohne gekoppeltes Gerät lässt sich nichts entschlüsseln.</p>
+    </main>
+    <script defer src="/qrcode.min.js"></script>
+    <script defer src="/js/crypto/ChannelCrypto.js"></script>
+    <script defer src="/js/channel.js"></script>
+</body>
+</html>

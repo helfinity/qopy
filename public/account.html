@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de" data-i18n-title="acc.title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Konto &amp; Qopy Pro – Qopy</title>
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+</head>
+<body>
+    <header class="acc-top">
+        <a class="acc-brand" href="/" aria-label="Qopy Startseite" data-i18n-attr="aria-label:acc.home">
+            <span class="acc-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg></span>
+            Qopy
+        </a>
+        <span class="acc-top-right"><span data-lang-switch></span><a class="acc-top-link" href="/" data-i18n="acc.top.share">Neuen Link teilen</a></span>
+    </header>
+
+    <main class="acc">
+        <section class="acc-card" id="login-view" hidden>
+            <h1 data-i18n="acc.login.title">Anmelden</h1>
+            <p class="acc-muted" data-i18n="acc.login.lead">Kein Passwort nötig: Wir schicken dir einen Anmeldelink per E-Mail. Neu hier? Dann wird dein Konto automatisch angelegt.</p>
+            <form id="login-form" novalidate>
+                <label for="login-email" data-i18n="acc.login.email">E-Mail-Adresse</label>
+                <input id="login-email" type="email" autocomplete="email" required placeholder="du@beispiel.de" data-i18n-attr="placeholder:acc.login.placeholder">
+                <button type="submit" class="acc-btn" data-i18n="acc.login.submit">Anmeldelink senden</button>
+            </form>
+            <p class="acc-note" id="login-note" role="status" aria-live="polite"></p>
+        </section>
+
+        <div id="account-view" hidden>
+            <p class="acc-note" id="account-note" role="status" aria-live="polite"></p>
+
+            <section class="acc-card">
+                <div class="acc-head">
+                    <div>
+                        <p class="acc-eyebrow" data-i18n="acc.eyebrow">Dein Konto</p>
+                        <h1 class="acc-email" id="account-email"></h1>
+                    </div>
+                    <span class="acc-badge" id="plan-badge">Free</span>
+                </div>
+
+                <div class="acc-plan acc-plan-active" id="pro-active" hidden>
+                    <span class="acc-icon acc-icon-ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                    <div class="acc-plan-body">
+                        <h2 data-i18n="acc.pro.active">Qopy Pro ist aktiv</h2>
+                        <p id="pro-until"></p>
+                    </div>
+                    <button type="button" class="acc-btn acc-btn-ghost acc-btn-sm" id="cancel-btn" data-i18n="acc.cancel">Abo kündigen</button>
+                </div>
+
+                <div class="acc-plan" id="pro-offer" hidden>
+                    <h2>Qopy Pro</h2>
+                    <p class="acc-price" data-i18n-html="acc.price"><span>10 €</span> pro Jahr</p>
+                    <ul class="acc-list">
+                        <li data-i18n-html="acc.pro.f0">Längere Ablaufzeiten: 3, 7 oder 30 Tage statt max. 24 Stunden</li>
+                        <li data-i18n-html="acc.pro.f1">Geräte-Kanal: mit kurzen Codes zwischen deinen Geräten und dem Terminal senden</li>
+                        <li data-i18n-html="acc.pro.f2">Gleiche Ende-zu-Ende-Verschlüsselung, der Server sieht nie deine Inhalte</li>
+                        <li data-i18n-html="acc.pro.f3">Unterstützt die Weiterentwicklung von Qopy</li>
+                        <li data-i18n-html="acc.pro.f4">Jederzeit kündbar, bezahlt per Mollie (Karte, PayPal, SEPA u.&nbsp;a.)</li>
+                    </ul>
+                    <button type="button" class="acc-btn" id="checkout-btn" data-i18n="acc.checkout">Pro für 10 €/Jahr holen</button>
+                </div>
+            </section>
+
+            <section class="acc-card acc-devices">
+                <div class="acc-feature-head">
+                    <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="14" height="10" rx="1.5"/><path d="M5 18h8"/><rect x="17" y="8" width="5" height="12" rx="1.2"/></svg></span>
+                    <div>
+                        <h2 data-i18n-html="acc.devices.title">Meine Geräte <span class="acc-tag" id="devices-pro-tag" hidden>Pro</span></h2>
+                        <p class="acc-muted" data-i18n-html="acc.devices.lead">Schick dir Texte und Dateien mit kurzen Codes wie <strong class="acc-mono">K7Q2</strong> zwischen Laptop, Handy und Terminal hin und her. Ende-zu-Ende verschlüsselt.</p>
+                    </div>
+                </div>
+
+                <div class="acc-cli">
+                    <span class="acc-cli-label" data-i18n="acc.cli.label">Im Terminal installieren</span>
+                    <div class="acc-cli-box">
+                        <code id="cli-cmd"><span class="acc-cli-prompt" aria-hidden="true">$</span> npm i -g qopy-cli</code>
+                        <button type="button" class="acc-copy" id="cli-copy" data-copy="npm i -g qopy-cli" aria-label="Befehl kopieren" data-i18n-attr="aria-label:acc.cli.copy_label" data-i18n="common.copy_short">Kopieren</button>
+                    </div>
+                </div>
+
+                <a class="acc-btn" href="/devices" data-i18n-html="acc.devices.open">Geräte öffnen <span aria-hidden="true">→</span></a>
+            </section>
+
+            <div class="acc-session">
+                <span class="acc-muted-sm" data-i18n="acc.session">Nicht dein Gerät? Melde dich nach der Nutzung ab.</span>
+                <button type="button" class="acc-btn acc-btn-ghost acc-btn-sm acc-btn-neutral" id="logout-btn">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4"/><path d="M6 12h10"/></svg>
+                    <span data-i18n="acc.logout">Abmelden</span>
+                </button>
+            </div>
+        </div>
+
+        <p class="acc-foot" data-i18n-html="acc.foot">Mit einem Konto speichern wir nur deine E-Mail-Adresse und einen Sitzungs-Cookie. Deine geteilten Inhalte bleiben verschlüsselt und anonym. <a href="/privacy.html">Datenschutz</a></p>
+    </main>
+    <script defer src="/js/account.js"></script>
+</body>
+</html>

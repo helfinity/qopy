@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="de" data-i18n-title="dev.title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>CLI anmelden – Qopy</title>
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="stylesheet" href="/fonts.css">
+    <link rel="stylesheet" href="/account.css">
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+    <link rel="stylesheet" href="/channel.css">
+</head>
+<body>
+    <header class="acc-top">
+        <a class="acc-brand" href="/" aria-label="Qopy Startseite" data-i18n-attr="aria-label:acc.home">
+            <span class="acc-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/></svg></span>
+            Qopy
+        </a>
+        <span class="acc-top-right"><span data-lang-switch></span><a class="acc-top-link" href="/devices" data-i18n="acc.top.devices">Meine Geräte</a></span>
+    </header>
+
+    <main class="acc">
+        <section class="acc-card">
+            <h1 data-i18n="dev.h1">Terminal anmelden</h1>
+            <p class="acc-muted" data-i18n-html="dev.lead">Bestätige hier den Code, den <code>qopy login</code> im Terminal anzeigt. Bestätige nur Codes, die du selbst gerade angefordert hast.</p>
+            <form id="code-form" novalidate>
+                <label for="user-code" data-i18n="dev.code_label">Code aus dem Terminal</label>
+                <input id="user-code" class="ch-code-input" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD1234">
+                <div class="ch-row">
+                    <button type="submit" class="acc-btn" id="approve-btn" data-i18n="dev.approve">Anmeldung erlauben</button>
+                    <button type="button" class="acc-btn acc-btn-ghost" id="deny-btn" data-i18n="dev.deny">Ablehnen</button>
+                </div>
+            </form>
+            <p class="acc-note" id="note" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+    <script defer src="/js/device-approve.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-i18n-title="feat.title">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Qopy Features - Enterprise-Grade Secure Text & File Sharing with Hybrid Security</title>
+    <meta name="description" data-i18n-attr="content:feat.description" content="Discover Qopy's advanced features: enterprise-grade client-side encryption, unified text and file sharing, Quick Share mode, hybrid security, zero-knowledge architecture, QR codes, and API access. The most secure sharing platform.">
+    <meta name="keywords" content="qopy features, secure text sharing features, secure file sharing, client-side encryption, automatic expiration, password protection, one-time access, QR code sharing, API access, pastebin alternative">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://qopy.app/features.html">
+    <meta property="og:title" content="Qopy Features - Enterprise-Grade Secure Text & File Sharing with Hybrid Security">
+    <meta property="og:description" content="Discover Qopy's advanced features: enterprise-grade client-side encryption, unified text and file sharing, Quick Share mode, hybrid security, and more.">
+    <meta property="og:image" content="https://qopy.app/logos/Main%20Qopy%20logo.png">
+    
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://qopy.app/features.html">
+    <link rel="alternate" hreflang="en" href="https://qopy.app/features.html?lang=en">
+    <link rel="alternate" hreflang="de" href="https://qopy.app/features.html?lang=de">
+    <link rel="alternate" hreflang="x-default" href="https://qopy.app/features.html">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/logos/Favicon.png">
+    
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+    <style>
+        .features-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .features-page h1 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .features-page h2 {
+            color: var(--text-primary);
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--primary-color);
+            padding-left: 1rem;
+        }
+        .features-page h3 {
+            color: var(--text-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .features-page p {
+            margin-bottom: 1rem;
+        }
+        .features-page ul {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+        .features-page li {
+            margin-bottom: 0.5rem;
+        }
+        .lang-switch {
+            text-align: center;
+            margin: -1rem 0 1.5rem 0;
+            font-size: 0.9rem;
+        }
+        .lang-switch a {
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+        .lang-switch a:hover {
+            text-decoration: underline;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: var(--bg-secondary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .comparison-section {
+            background: var(--bg-secondary);
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 2rem 0;
+        }
+        .cta-section {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--gradient-primary);
+            color: white;
+            border-radius: 8px;
+        }
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.95);
+            font-size: 1.1rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        .cta-button {
+            display: inline-block;
+            background: white;
+            color: var(--accent-color);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            border: 2px solid transparent;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+            background: #f8f9fa;
+            color: var(--accent-hover);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-subtitle" data-i18n="header.subtitle">Paste and share your content on</div>
+                <a href="/" class="typing-logo header-logo-link">qopy.app</a>
+                <nav class="site-links" aria-label="Main">
+                    <a href="/features.html" data-i18n="nav.features">Features</a>
+                    <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a>
+                    <a href="https://github.com/helfinity/qopy" target="_blank" rel="noopener" data-i18n="nav.opensource">Open Source</a>
+                    <a href="/account" data-i18n="nav.account">Account</a>
+                    <span data-lang-switch></span>
+                    <a href="/" class="nav-cta" data-i18n="nav.cta">Share securely</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="features-page">
+            <div data-lang="en">
+                <h1>Qopy Features - Enterprise-Grade Secure Text & File Sharing Redefined</h1>
+
+                <p>Qopy is not just another sharing service. It's a privacy-first, security-focused platform with enterprise-grade encryption that puts your data protection above everything else. Our unified system handles both text and file sharing with the same level of security and privacy protection.</p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Unified Text & File Sharing</h3>
+                        <p>Share both text content and files through a single, secure platform. All content is encrypted client-side before transmission, ensuring maximum privacy regardless of content type.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Enterprise-Grade Client-Side Encryption</h3>
+                        <p>Your content is encrypted with AES-256-GCM encryption directly in your browser before it ever reaches our servers. We literally cannot read your content, even if we wanted to.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Multi-Part File Upload System</h3>
+                        <p>Large files are uploaded in secure chunks with automatic reassembly. Files up to 100MB are supported with progress tracking and resume capability.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Automatic Expiration</h3>
+                        <p>Set expiration times from 5 minutes to 24 hours. Your content automatically disappears after the specified time, ensuring nothing is stored permanently.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Access Code Protection</h3>
+                        <p>Add an optional access code to your shared content. Your plaintext access code is hashed with 600,000 PBKDF2 iterations in your browser — only the irreversible hash is sent to the server.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>One-Time Access</h3>
+                        <p>Enable self-destruct mode so your content disappears immediately after the first person views it. Perfect for sensitive information.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>QR Code Sharing</h3>
+                        <p>Generate QR codes for easy mobile sharing. Simply scan the code with any smartphone to access your shared content instantly. QR codes are generated client-side for maximum privacy.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>No Registration Required</h3>
+                        <p>Start sharing immediately without creating accounts or providing personal information. Complete anonymity from the start.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Quick Share Mode</h3>
+                        <p>Ultra-fast sharing with 6-character codes, 5-minute expiration, and zero-knowledge encryption via URL secrets. Same AES-256-GCM encryption as Enhanced Security mode, but with shorter codes — designed for quick, instant sharing with peers.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Enhanced Security Mode</h3>
+                        <p>10-character codes with URL secrets for sensitive content. Provides additional security layers for confidential information.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>REST API Access</h3>
+                        <p>Integrate Qopy into your applications with our comprehensive REST API. Note: Client-side encryption is only available through the web interface.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Redis Caching (Optional)</h3>
+                        <p>Enhanced performance with optional Redis caching for upload sessions. Falls back gracefully to database storage when Redis is unavailable.</p>
+                    </div>
+                </div>
+
+                <h2>Advanced Security Features</h2>
+
+                <h3>Enterprise-Grade Encryption Features</h3>
+                <p>Qopy implements cutting-edge encryption techniques for maximum security:</p>
+                <ul>
+                    <li><strong>AES-256-GCM encryption</strong> - Advanced algorithm used by financial institutions worldwide</li>
+                    <li><strong>PBKDF2 key derivation</strong> - 600,000 iterations (OWASP 2025 compliant) with per-clip random 256-bit salts</li>
+                    <li><strong>Hybrid security system</strong> - URL secrets + access codes for defense in depth</li>
+                    <li><strong>Random IV generation</strong> - Cryptographically random 96-bit IV per encryption operation</li>
+                    <li><strong>Binary storage</strong> - Direct byte concatenation, stored as BYTEA for efficiency</li>
+                    <li><strong>Random key generation</strong> - Cryptographically secure random keys for non-protected clips</li>
+                    <li><strong>Authenticated encryption</strong> - GCM mode provides both confidentiality and integrity</li>
+                    <li><strong>Zero-knowledge architecture</strong> - We literally cannot read your content</li>
+                </ul>
+
+                <h3>Hybrid Security Architecture</h3>
+                <p>Qopy's innovative hybrid security combines multiple protection layers:</p>
+                <ul>
+                    <li><strong>URL secrets</strong> - High-entropy (256-bit) random secrets automatically generated and included in share URLs</li>
+                    <li><strong>User access codes</strong> - Traditional access code protection chosen by users</li>
+                    <li><strong>Combined secrets</strong> - Both secrets combined for maximum security (URL_secret:access_code)</li>
+                    <li><strong>Defense in depth</strong> - Even weak access codes are protected by the URL secret</li>
+                    <li><strong>URL-based access control</strong> - Only those with the complete URL can attempt decryption</li>
+                    <li><strong>Two-factor security</strong> - Something you know (access code) + something you have (URL)</li>
+                </ul>
+
+                <h3>Zero-Knowledge Architecture</h3>
+                <p>True privacy protection with zero-knowledge guarantees:</p>
+                <ul>
+                    <li>We never see your plain text content</li>
+                    <li>All encryption happens in your browser</li>
+                    <li>Only encrypted data is stored on our servers</li>
+                    <li>Plaintext access codes never leave your browser — only a PBKDF2-SHA-512 hash is transmitted</li>
+                    <li>URL secrets never leave your browser</li>
+                    <li>Even if our servers were compromised, your data would remain secure</li>
+                    <li>Random IV per operation - no IV reuse risk, cryptographically generated</li>
+                </ul>
+
+                <h3>File Upload Security</h3>
+                <p>Advanced file handling with enterprise-grade security:</p>
+                <ul>
+                    <li><strong>Chunked uploads</strong> - Large files split into secure 5MB chunks</li>
+                    <li><strong>Automatic reassembly</strong> - Files reassembled server-side with integrity checks</li>
+                    <li><strong>Progress tracking</strong> - Real-time upload progress with resume capability</li>
+                    <li><strong>File validation</strong> - Comprehensive file type and size validation</li>
+                    <li><strong>Secure storage</strong> - Files stored with same encryption as text content</li>
+                    <li><strong>Automatic cleanup</strong> - Expired files and orphaned chunks removed automatically</li>
+                </ul>
+
+                <h3>Rate Limiting & Abuse Prevention</h3>
+                <p>Our multi-layered rate limiting system prevents abuse while ensuring fair usage:</p>
+                <ul>
+                    <li>Burst protection against rapid-fire attacks</li>
+                    <li>General API protection for overall stability</li>
+                    <li>Content-specific limits to prevent spam</li>
+                    <li>IP-based enforcement with temporary processing</li>
+                    <li>Upload-specific rate limiting for file sharing</li>
+                </ul>
+
+                <h3>API Security Limitations</h3>
+                <p><strong>Important:</strong> Client-side encryption is only available through the web interface. When using the API directly:</p>
+                <ul>
+                    <li>Content is sent as plaintext to the server</li>
+                    <li>Server-side encryption is applied</li>
+                    <li>For maximum security, always use the web interface</li>
+                </ul>
+
+                <h2>How Qopy Compares to Alternatives</h2>
+
+                <div class="comparison-section">
+                    <h3>Qopy vs Pastebin</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                        <tr style="background: var(--bg-primary);">
+                            <th style="padding: 1rem; text-align: left; border: 1px solid var(--border-color);">Feature</th>
+                            <th style="padding: 1rem; text-align: center; border: 1px solid var(--border-color);">Qopy</th>
+                            <th style="padding: 1rem; text-align: center; border: 1px solid var(--border-color);">Pastebin</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Privacy & Security</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Enterprise-grade client-side encryption, zero-knowledge, hybrid security</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">No encryption, permanent storage, IP tracking</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">File Sharing</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Secure file uploads up to 100MB with chunked transfer</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Text only, no file support</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">User Experience</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">No registration, instant sharing</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Account required for features</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Mobile Experience</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">QR codes, responsive design</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Poor mobile interface</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Content Expiration</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Guaranteed auto-deletion</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Manual deletion, may persist</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Ads & Monetization</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Completely ad-free</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Intrusive advertisements</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Modern Features</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Enterprise-grade encryption, Quick Share mode, hybrid security, QR codes</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">No encryption, limited security options</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Interface Design</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Modern, Spotify-inspired UI</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Outdated, cluttered design</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Why choose Qopy?</strong></p>
+                    <ul>
+                        <li><strong>Unified platform</strong> - Share both text and files securely</li>
+                        <li><strong>Enterprise-grade encryption</strong> - Client-side AES-256-GCM encryption for ultimate privacy</li>
+                        <li><strong>Zero-knowledge architecture</strong> - We literally cannot read your content</li>
+                        <li><strong>Quick Share mode</strong> - 6-character codes with zero-knowledge encryption for instant peer sharing</li>
+                        <li><strong>Enhanced security</strong> - 10-character codes with URL secrets for sensitive content</li>
+                        <li><strong>Mobile-optimized</strong> - QR codes and responsive design for easy sharing</li>
+                        <li><strong>Zero distractions</strong> - No ads, no tracking, no bloat</li>
+                        <li><strong>Lightning fast</strong> - Instant sharing with auto-retrieval and keyboard shortcuts</li>
+                    </ul>
+                </div>
+
+                <div class="cta-section">
+                    <h2>Ready to Experience Secure Sharing?</h2>
+                    <p>Join thousands of users who trust Qopy for their secure text and file sharing needs.</p>
+                    <a href="/" class="cta-button">Start Sharing Securely</a>
+                </div>
+
+            </div>
+            <div data-lang="de">
+                <h1>Qopy-Funktionen: sicheres Teilen von Texten und Dateien, neu gedacht</h1>
+
+                <p>Qopy ist nicht einfach noch ein Dienst zum Teilen. Es ist eine Plattform, bei der Datenschutz und Sicherheit an erster Stelle stehen, mit starker Verschlüsselung, die den Schutz deiner Daten über alles stellt. Texte und Dateien werden dabei mit demselben Sicherheitsniveau behandelt.</p>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Texte und Dateien an einem Ort</h3>
+                        <p>Teile Texte und Dateien über eine einzige, sichere Plattform. Alles wird vor dem Senden in deinem Browser verschlüsselt, egal welcher Inhalt.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Verschlüsselung im Browser</h3>
+                        <p>Deine Inhalte werden direkt in deinem Browser mit AES-256-GCM verschlüsselt, bevor sie unsere Server erreichen. Wir können sie nicht lesen, selbst wenn wir wollten.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Upload in Teilen</h3>
+                        <p>Große Dateien werden in sicheren Blöcken hochgeladen und automatisch wieder zusammengesetzt. Dateien bis 100 MB werden unterstützt, mit Fortschrittsanzeige.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Automatische Löschung</h3>
+                        <p>Wähle eine Ablaufzeit von 5 Minuten bis 24 Stunden (mit Qopy Pro bis 30 Tage). Danach verschwindet dein Inhalt automatisch, nichts bleibt dauerhaft gespeichert.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Schutz per Zugangscode</h3>
+                        <p>Schütze geteilte Inhalte mit einem optionalen Zugangscode. Der Code wird in deinem Browser mit 600.000 PBKDF2-Iterationen gehasht, an den Server geht nur der nicht umkehrbare Hash.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Einmaliger Abruf</h3>
+                        <p>Mit der Selbstzerstörung verschwindet dein Inhalt, sobald ihn die erste Person geöffnet hat. Ideal für sensible Informationen.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Teilen per QR-Code</h3>
+                        <p>Erzeuge QR-Codes, um Inhalte bequem aufs Handy zu bringen. Einfach mit dem Smartphone scannen und sofort öffnen. Die QR-Codes entstehen in deinem Browser.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Keine Registrierung nötig</h3>
+                        <p>Leg sofort los, ohne Konto und ohne persönliche Daten. Von Anfang an anonym.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Quick-Share-Modus</h3>
+                        <p>Blitzschnell teilen mit 6-stelligen Codes, 5 Minuten Gültigkeit und Zero-Knowledge-Verschlüsselung über ein URL-Geheimnis. Dieselbe AES-256-GCM-Verschlüsselung wie im erweiterten Modus, nur mit kürzeren Codes, gemacht für das schnelle Teilen mit Leuten in deiner Nähe.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Erweiterter Sicherheitsmodus</h3>
+                        <p>10-stellige Codes mit URL-Geheimnis für sensible Inhalte. Zusätzliche Schutzschichten für vertrauliche Informationen.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>REST-API</h3>
+                        <p>Binde Qopy über die REST-API in deine Anwendungen ein. Hinweis: Die Verschlüsselung im Browser gibt es nur über die Weboberfläche und die Qopy-CLI.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <h3>Redis-Cache (optional)</h3>
+                        <p>Mehr Tempo durch einen optionalen Redis-Cache für Upload-Sitzungen. Ist Redis nicht verfügbar, läuft alles sauber über die Datenbank weiter.</p>
+                    </div>
+                </div>
+
+                <h2>Sicherheitsfunktionen im Detail</h2>
+
+                <h3>Verschlüsselung</h3>
+                <p>Qopy nutzt moderne Verschlüsselungsverfahren für maximale Sicherheit:</p>
+                <ul>
+                    <li><strong>AES-256-GCM</strong>: bewährter Algorithmus, den auch Banken weltweit einsetzen</li>
+                    <li><strong>PBKDF2-Schlüsselableitung</strong>: 600.000 Iterationen (OWASP 2025) mit zufälligem 256-Bit-Salt pro Clip</li>
+                    <li><strong>Hybrides Sicherheitssystem</strong>: URL-Geheimnis plus Zugangscode für mehrschichtigen Schutz</li>
+                    <li><strong>Zufälliger IV</strong>: kryptografisch zufälliger 96-Bit-IV bei jeder Verschlüsselung</li>
+                    <li><strong>Binäre Speicherung</strong>: direkte Byte-Verkettung, gespeichert als BYTEA</li>
+                    <li><strong>Zufällige Schlüssel</strong>: kryptografisch sichere Zufallsschlüssel für Clips ohne Zugangscode</li>
+                    <li><strong>Authentifizierte Verschlüsselung</strong>: der GCM-Modus sichert Vertraulichkeit und Integrität</li>
+                    <li><strong>Zero-Knowledge-Architektur</strong>: wir können deine Inhalte nicht lesen</li>
+                </ul>
+
+                <h3>Hybride Sicherheitsarchitektur</h3>
+                <p>Die hybride Sicherheit von Qopy kombiniert mehrere Schutzschichten:</p>
+                <ul>
+                    <li><strong>URL-Geheimnis</strong>: zufälliges 256-Bit-Geheimnis, das automatisch erzeugt und in den Link eingebaut wird</li>
+                    <li><strong>Zugangscode</strong>: klassischer Schutz mit einem selbst gewählten Code</li>
+                    <li><strong>Kombiniert</strong>: beide Geheimnisse zusammen für maximale Sicherheit (URL_secret:access_code)</li>
+                    <li><strong>Mehrschichtiger Schutz</strong>: selbst schwache Zugangscodes sind durch das URL-Geheimnis geschützt</li>
+                    <li><strong>Zugriff per Link</strong>: nur wer den vollständigen Link hat, kann überhaupt entschlüsseln</li>
+                    <li><strong>Zwei Faktoren</strong>: etwas, das du weißt (Zugangscode), und etwas, das du hast (Link)</li>
+                </ul>
+
+                <h3>Zero-Knowledge-Architektur</h3>
+                <p>Echter Datenschutz mit Zero-Knowledge-Garantien:</p>
+                <ul>
+                    <li>Wir sehen deine Inhalte nie im Klartext</li>
+                    <li>Die gesamte Verschlüsselung passiert in deinem Browser</li>
+                    <li>Auf unseren Servern liegen nur verschlüsselte Daten</li>
+                    <li>Zugangscodes verlassen nie deinen Browser, übertragen wird nur ein PBKDF2-SHA-512-Hash</li>
+                    <li>URL-Geheimnisse verlassen nie deinen Browser</li>
+                    <li>Selbst bei einem kompromittierten Server blieben deine Daten sicher</li>
+                    <li>Zufälliger IV bei jeder Verschlüsselung, keine Wiederverwendung</li>
+                </ul>
+
+                <h3>Sicherheit beim Datei-Upload</h3>
+                <p>Durchdachte Verarbeitung von Dateien:</p>
+                <ul>
+                    <li><strong>Upload in Blöcken</strong>: große Dateien werden in sichere 5-MB-Blöcke aufgeteilt</li>
+                    <li><strong>Automatisches Zusammensetzen</strong>: auf dem Server mit Integritätsprüfung</li>
+                    <li><strong>Fortschrittsanzeige</strong>: Upload-Fortschritt in Echtzeit</li>
+                    <li><strong>Prüfung</strong>: Dateigröße und Blöcke werden gründlich geprüft</li>
+                    <li><strong>Sichere Speicherung</strong>: Dateien sind genauso verschlüsselt wie Texte</li>
+                    <li><strong>Automatisches Aufräumen</strong>: abgelaufene Dateien und verwaiste Blöcke werden entfernt</li>
+                </ul>
+
+                <h3>Ratenbegrenzung und Schutz vor Missbrauch</h3>
+                <p>Unsere mehrstufige Ratenbegrenzung verhindert Missbrauch und sorgt für faire Nutzung:</p>
+                <ul>
+                    <li>Burst-Schutz gegen Anfragen im Sekundentakt</li>
+                    <li>Allgemeiner API-Schutz für einen stabilen Dienst</li>
+                    <li>Eigene Limits je Funktion gegen Spam</li>
+                    <li>Limits pro IP-Adresse, die nur kurzzeitig verarbeitet wird</li>
+                    <li>Eigene Limits für Datei-Uploads</li>
+                </ul>
+
+                <h3>Grenzen der API</h3>
+                <p><strong>Wichtig:</strong> Die Verschlüsselung im Browser gibt es nur über die Weboberfläche (und die Qopy-CLI). Bei direkten API-Aufrufen gilt:</p>
+                <ul>
+                    <li>Der Inhalt wird im Klartext an den Server gesendet</li>
+                    <li>Für maximale Sicherheit nutze immer die Weboberfläche</li>
+                </ul>
+
+                <h2>Qopy im Vergleich</h2>
+
+                <div class="comparison-section">
+                    <h3>Qopy oder Pastebin</h3>
+                    <table style="width: 100%; border-collapse: collapse; margin: 1rem 0;">
+                        <tr style="background: var(--bg-primary);">
+                            <th style="padding: 1rem; text-align: left; border: 1px solid var(--border-color);">Merkmal</th>
+                            <th style="padding: 1rem; text-align: center; border: 1px solid var(--border-color);">Qopy</th>
+                            <th style="padding: 1rem; text-align: center; border: 1px solid var(--border-color);">Pastebin</th>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Datenschutz &amp; Sicherheit</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Verschlüsselung im Browser, Zero-Knowledge, hybride Sicherheit</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Keine Verschlüsselung, dauerhafte Speicherung, IP-Tracking</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Dateien</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Sichere Uploads bis 100 MB in Blöcken</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Nur Text, keine Dateien</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Bedienung</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Keine Registrierung, sofort teilen</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Konto für viele Funktionen nötig</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Mobil</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">QR-Codes, responsives Design</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Schwache mobile Oberfläche</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Ablauf von Inhalten</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Garantierte automatische Löschung</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Manuelles Löschen, Inhalte bleiben oft bestehen</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Werbung</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Komplett werbefrei</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Aufdringliche Werbung</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Moderne Funktionen</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Starke Verschlüsselung, Quick Share, hybride Sicherheit, QR-Codes</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Keine Verschlüsselung, wenige Sicherheitsoptionen</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Oberfläche</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Modern und aufgeräumt</td>
+                            <td style="padding: 1rem; border: 1px solid var(--border-color);">Veraltet und überladen</td>
+                        </tr>
+                    </table>
+
+                    <p><strong>Warum Qopy?</strong></p>
+                    <ul>
+                        <li><strong>Eine Plattform</strong> für Texte und Dateien</li>
+                        <li><strong>Starke Verschlüsselung</strong>: AES-256-GCM im Browser</li>
+                        <li><strong>Zero-Knowledge-Architektur</strong>: wir können deine Inhalte nicht lesen</li>
+                        <li><strong>Quick-Share-Modus</strong>: 6-stellige Codes mit Zero-Knowledge-Verschlüsselung</li>
+                        <li><strong>Erweiterte Sicherheit</strong>: 10-stellige Codes mit URL-Geheimnis für sensible Inhalte</li>
+                        <li><strong>Fürs Handy gemacht</strong>: QR-Codes und responsives Design</li>
+                        <li><strong>Ohne Ablenkung</strong>: keine Werbung, kein Tracking, kein Ballast</li>
+                        <li><strong>Schnell</strong>: sofort teilen, automatischer Abruf und Tastenkürzel</li>
+                    </ul>
+                </div>
+
+                <div class="cta-section">
+                    <h2>Bereit für sicheres Teilen?</h2>
+                    <p>Viele Menschen vertrauen Qopy, wenn sie Texte und Dateien sicher teilen wollen. Keine Registrierung, kein Tracking, einfach Privatsphäre und Sicherheit.</p>
+                    <a href="/" class="cta-button">Jetzt sicher teilen</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p data-i18n="footer.tagline">No logs, no tracking, auto-expires. Your privacy is protected.</p>
+        <p data-i18n="footer.built">Built for secure, anonymous text and file sharing</p>
+        <div class="legal-links">
+            <a href="/features.html" data-i18n="footer.features">Features</a>
+            <span class="separator">|</span>
+            <a href="/legal.html" data-i18n="footer.legal">Legal</a>
+            <span class="separator">|</span>
+            <a href="/privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="/terms.html" data-i18n="footer.terms">Terms of Service</a>
+            <span class="separator">|</span>
+            <a href="/licensing.html" data-i18n="footer.licensing">Licensing</a>
+            <span class="separator">|</span>
+            <a href="https://github.com/helfinity/qopy.git" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+</body>
+</html> 

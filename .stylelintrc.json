@@ -1,0 +1,16 @@
+{
+  "extends": "stylelint-config-standard",
+  "rules": {
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null,
+    "custom-property-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "comment-empty-line-before": null,
+    "alpha-value-notation": "number",
+    "color-function-notation": "legacy",
+    "selector-class-pattern": null,
+    "keyframes-name-pattern": null,
+    "value-keyword-case": ["lower", { "ignoreProperties": ["--font-display", "--font-body", "--font-mono"] }]
+  },
+  "ignoreFiles": ["public/dist/**", "public/qrcode.min.js", "node_modules/**", "coverage/**"]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "qopy-cli",
+  "version": "0.1.0",
+  "description": "Send secrets and files end-to-end encrypted with qopy.app from your terminal",
+  "bin": {
+    "qopy": "bin/qopy.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": [
+    "qopy",
+    "secret",
+    "share",
+    "encryption",
+    "e2ee",
+    "cli"
+  ],
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/helfinity/qopy.git",
+    "directory": "cli"
+  },
+  "homepage": "https://qopy.app"
+}

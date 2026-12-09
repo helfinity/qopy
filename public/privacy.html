@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Qopy</title>
+    <link rel="icon" href="/logos/Favicon.png" type="image/png">
+    <link rel="apple-touch-icon" href="/logos/Favicon.png">
+    <meta name="description" content="Privacy Policy for Qopy secure text and file sharing service">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/js/i18n-dict.js"></script>
+    <script src="/js/i18n.js"></script>
+    <style>
+        .legal-page {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.6;
+        }
+        .legal-page h1 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        .legal-page h2 {
+            color: var(--text-primary);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        .legal-page h3 {
+            color: var(--text-primary);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .legal-page p {
+            margin-bottom: 1rem;
+        }
+        .legal-page ul, .legal-page ol {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+        }
+        .legal-page li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        .highlight {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+        }
+        .contact-alias-note {
+            font-size: 0.95em;
+            color: var(--text-secondary, #666);
+            margin-top: 0.5rem;
+        }
+        .legal-page table {
+            font-size: 0.95rem;
+        }
+        .legal-page th {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        .legal-page td {
+            color: var(--text-secondary);
+        }
+        .legal-page code {
+            background: var(--bg-tertiary, rgba(0,0,0,0.1));
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.85em;
+        }
+        .date-info {
+            background: var(--bg-secondary);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin: 1rem 0;
+            font-style: italic;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="header-subtitle" data-i18n="header.subtitle">Paste and share your content on</div>
+                <a href="/" class="typing-logo header-logo-link">qopy.app</a>
+                <nav class="site-links" aria-label="Main">
+                    <a href="/features.html" data-i18n="nav.features">Features</a>
+                    <a href="/privacy.html" data-i18n="nav.privacy">Privacy</a>
+                    <a href="https://github.com/helfinity/qopy" target="_blank" rel="noopener" data-i18n="nav.opensource">Open Source</a>
+                    <a href="/account" data-i18n="nav.account">Account</a>
+                    <span data-lang-switch></span>
+                    <a href="/" class="nav-cta" data-i18n="nav.cta">Share securely</a>
+                </nav>
+            </div>
+        </header>
+
+        <div class="legal-page">
+            <h1>Privacy Policy</h1>
+            <p class="i18n-en-only" data-lang="de" lang="de">Diese Seite gibt es derzeit nur auf Englisch.</p>
+            
+            <div class="date-info">
+                <strong>Effective Date:</strong> August 2025<br>
+                <strong>Last Updated:</strong> February 2026
+            </div>
+
+            <h2>1. Introduction</h2>
+            <p>This Privacy Policy describes how Qopy ("we," "our," or "us") collects, uses, and protects your personal information when you use our enterprise-grade secure text and file sharing service (the "Service"). Qopy is a web-based, open-source text and file sharing platform that prioritizes privacy and security through zero-knowledge client-side encryption with hybrid security architecture.</p>
+
+            <h2>2. Information We Collect</h2>
+            
+            <h3>2.1 Shared Content</h3>
+            <ul>
+                <li><strong>What we collect:</strong> Qopy allows you to share text content and files temporarily through our web service.</li>
+                <li><strong>Enterprise-grade client-side encryption:</strong> All content is encrypted in your browser using AES-256-GCM with PBKDF2 key derivation before being transmitted to our servers.</li>
+                <li><strong>Zero-knowledge architecture:</strong> We literally cannot see your plain text content - only encrypted data is stored in our database.</li>
+                <li><strong>Hybrid security:</strong> URL secrets and passwords are combined for defense in depth protection.</li>
+                <li><strong>Duration:</strong> Content is automatically deleted after your chosen expiration time (5 minutes to 24 hours).</li>
+                <li><strong>Quick Share mode:</strong> 6-character codes with zero-knowledge encryption and URL secrets for instant sharing with peers. Uses the same AES-256-GCM encryption as Enhanced Security, with shorter codes and a fixed 5-minute expiry.</li>
+            </ul>
+
+            <h3>2.2 Service Usage Data</h3>
+            <ul>
+                <li><strong>Anonymous statistics:</strong> We collect basic, anonymous usage statistics (number of clips created, access patterns) to improve our service.</li>
+                <li><strong>No content analysis:</strong> We never analyze, read, or mine the content you share.</li>
+                <li><strong>Rate limiting data:</strong> We temporarily process IP addresses for rate limiting purposes to prevent abuse and ensure fair service usage. This data is not stored permanently and is only used to enforce usage limits.</li>
+                <li><strong>Error reporting:</strong> In the event of service errors, anonymous diagnostic information may be collected to help resolve issues.</li>
+            </ul>
+
+            <h3>2.3 What the Server Never Sees</h3>
+            <p>Due to Qopy's zero-knowledge architecture, the following data never reaches the server:</p>
+            <ul>
+                <li><strong>Plaintext content:</strong> All content is encrypted client-side before upload. The server only stores ciphertext.</li>
+                <li><strong>Real filenames:</strong> Replaced with a random hash (e.g. <code>a7f3b2c9</code>) on the client before upload.</li>
+                <li><strong>Real MIME types:</strong> Encrypted inside the file payload. The server only sees <code>application/octet-stream</code> or <code>text/plain</code>.</li>
+                <li><strong>Plaintext access codes:</strong> Your access code is hashed with PBKDF2-SHA-512 (600,000 iterations) in your browser before being sent to the server. Only this irreversible hash is transmitted and stored — the plaintext access code never leaves your browser.</li>
+                <li><strong>URL secrets:</strong> Kept in the URL fragment (<code>#</code>), which browsers never transmit to the server.</li>
+                <li><strong>Decryption keys:</strong> Generated and used exclusively in your browser.</li>
+                <li><strong>IP addresses:</strong> Processed in-memory for rate limiting only. Never stored in the database.</li>
+                <li><strong>Browser information:</strong> Not collected or stored. No user-agent logging.</li>
+            </ul>
+
+            <h2>3. How We Use Your Information</h2>
+            
+            <h3>3.1 Primary Functions</h3>
+            <ul>
+                <li><strong>Secure text and file sharing:</strong> To provide the core functionality of sharing text content and files securely and temporarily.</li>
+                <li><strong>File upload processing:</strong> To handle chunked file uploads up to 100MB with automatic assembly and cleanup.</li>
+                <li><strong>Client-side encryption:</strong> To encrypt your content in the browser before transmission to our servers.</li>
+                <li><strong>Automatic expiration:</strong> To automatically delete content after your chosen time period.</li>
+                <li><strong>Password protection:</strong> To provide optional password protection for sensitive content.</li>
+            </ul>
+
+            <h3>3.2 Service Improvement</h3>
+            <ul>
+                <li><strong>Performance optimization:</strong> To identify and resolve performance issues and improve application speed.</li>
+                <li><strong>Feature development:</strong> To understand user needs and develop new features that enhance the user experience.</li>
+                <li><strong>Bug fixes:</strong> To identify and resolve software bugs and technical issues.</li>
+            </ul>
+
+            <h3>3.3 Communication</h3>
+            <ul>
+                <li><strong>Updates and notifications:</strong> To inform you about important updates, security patches, and new features.</li>
+                <li><strong>Support requests:</strong> To respond to your support inquiries and provide technical assistance.</li>
+                <li><strong>Legal compliance:</strong> To fulfill legal obligations and respond to lawful requests from authorities.</li>
+            </ul>
+
+            <h2>4. Data Storage and Security</h2>
+            
+            <h3>4.1 Encrypted Storage</h3>
+            <ul>
+                <li><strong>Client-side encryption:</strong> All content is encrypted in your browser using AES-256-GCM before being stored in our database.</li>
+                <li><strong>Zero-knowledge architecture:</strong> We never see your plain text content - only encrypted data is stored on our servers.</li>
+                <li><strong>Automatic deletion:</strong> Encrypted content is automatically deleted after your chosen expiration time.</li>
+                <li><strong>No content access:</strong> Even if our servers were compromised, attackers could not read your content without the encryption keys.</li>
+            </ul>
+
+            <h3>4.2 Security Measures</h3>
+            <ul>
+                <li><strong>AES-256-GCM encryption:</strong> Advanced encryption algorithm for all content.</li>
+                <li><strong>PBKDF2 key derivation:</strong> 600,000 iterations (OWASP 2025 compliant) with per-clip random 256-bit salts.</li>
+                <li><strong>Hybrid security system:</strong> URL secrets and passwords combined for defense in depth.</li>
+                <li><strong>Random IV generation:</strong> Cryptographically random 96-bit IV per encryption operation.</li>
+                <li><strong>Binary storage:</strong> Encrypted content stored as BYTEA for efficiency and security.</li>
+                <li><strong>HTTPS transmission:</strong> All data is transmitted over encrypted HTTPS connections.</li>
+                <li><strong>Rate limiting:</strong> Multi-layered IP-based rate limiting system to prevent abuse and ensure fair usage for all users.</li>
+                <li><strong>In-memory IP processing:</strong> IP addresses are processed in-memory only for rate limiting. They are never written to the database or any persistent storage.</li>
+                <li><strong>Browser extension blocking:</strong> Chrome extensions and other potentially malicious origins are blocked.</li>
+            </ul>
+
+            <h3>4.3 Data Retention</h3>
+            <ul>
+                <li><strong>Automatic expiration:</strong> Content is automatically deleted after your chosen time (5 minutes to 24 hours).</li>
+                <li><strong>One-time access:</strong> Content can be set to self-destruct after first read.</li>
+                <li><strong>Database cleanup:</strong> Expired content is permanently removed from our database.</li>
+                <li><strong>No manual deletion:</strong> Once shared, content cannot be manually deleted before expiration.</li>
+            </ul>
+
+            <h2>5. Data Sharing and Disclosure</h2>
+            
+            <h3>5.1 No Third-Party Sharing</h3>
+            <p>We do not sell, trade, or otherwise transfer your personal information to third parties for commercial purposes. Your shared content remains private and is not shared with advertisers, marketers, or other third parties.</p>
+
+            <h3>5.2 Service Providers</h3>
+            <ul>
+                <li><strong>Hosting services:</strong> Your encrypted data is stored on Helfinity Cloud infrastructure in Germany (Nuremberg and Falkenstein). The hosting provider cannot decrypt your content due to our zero-knowledge architecture.</li>
+                <li><strong>No analytics providers:</strong> We do not share data with any third-party analytics providers.</li>
+            </ul>
+
+            <h3>5.3 Legal Requirements</h3>
+            <ul>
+                <li><strong>Law enforcement:</strong> We may disclose information if required by law or in response to valid legal requests.</li>
+                <li><strong>Court orders:</strong> Information may be disclosed in response to court orders or subpoenas.</li>
+                <li><strong>Protection of rights:</strong> We may disclose information to protect our rights, property, or safety, or that of our users.</li>
+            </ul>
+
+            <h2>6. Your Rights and Choices</h2>
+
+            <h3>6.1 Control Over Your Data</h3>
+            <p>Qopy has no user accounts. You control your data through the following mechanisms:</p>
+            <ul>
+                <li><strong>Expiration time:</strong> Choose when your content is automatically deleted (5 minutes to 24 hours).</li>
+                <li><strong>One-time access:</strong> Set content to self-destruct after a single read.</li>
+                <li><strong>Password protection:</strong> Add an access code for an additional layer of security.</li>
+                <li><strong>Quick Share mode:</strong> Use zero-knowledge encrypted 5-minute shares for quick, instant sharing with peers.</li>
+            </ul>
+
+            <h3>6.2 Data Minimization by Design</h3>
+            <ul>
+                <li><strong>No accounts:</strong> No registration, login, or profile data is collected.</li>
+                <li><strong>No tracking:</strong> No cookies, analytics scripts, or tracking pixels are used.</li>
+                <li><strong>Automatic deletion:</strong> All content is permanently deleted after expiration. There is no way to recover expired content.</li>
+                <li><strong>No manual deletion needed:</strong> Since there are no accounts and all data auto-expires, there is nothing to manually delete.</li>
+            </ul>
+
+            <h2>7. Children's Privacy</h2>
+            <p>Qopy is not intended for use by children under the age of 13. We do not knowingly collect personal information from children under 13. If you are a parent or guardian and believe your child has provided us with personal information, please contact us immediately.</p>
+
+            <h2>8. International Data Transfers</h2>
+            <p>Qopy stores encrypted data on Helfinity Cloud infrastructure located in Germany (Nuremberg and Falkenstein). If you access the service from outside the EU, your encrypted content is transferred to and stored on these servers. Due to our zero-knowledge architecture, the stored data cannot be decrypted by anyone without the encryption keys, which never leave your browser.</p>
+
+            <h2>9. Data Breach Notification</h2>
+            <p>In the unlikely event of a data breach that affects your personal information, we will notify you promptly in accordance with applicable laws. We will provide information about the nature of the breach, the data affected, and the steps we are taking to address the situation.</p>
+
+            <h2>10. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices or applicable laws. We will notify you of any material changes by posting the updated policy on our website and updating the "Last Updated" date. Your continued use of Qopy after such changes constitutes acceptance of the updated policy.</p>
+
+            <h2>11. Contact Information</h2>
+            <p>If you have any questions about this Privacy Policy or our data practices, please contact us:</p>
+            
+            <div class="highlight">
+                <p><strong>Email:</strong> <a href="mailto:qopy@helfinity.de">qopy@helfinity.de</a><br>
+                <strong>Address:</strong> Alana Helfrich, Helfinity (Einzelunternehmen), Am Edelspfad 6, 61169 Friedberg, Germany</p>
+                <p class="contact-alias-note"><em>We use an email alias for this contact address (messages are forwarded to us). This is a common, professional practice for privacy—your message will be read and answered as usual.</em></p>
+            </div>
+
+            <h2>12. GDPR Compliance</h2>
+            <p>For users in the European Union, this Privacy Policy is designed to comply with the General Data Protection Regulation (GDPR). You have the following additional rights under GDPR:</p>
+            
+            <ul>
+                <li><strong>Right to be informed:</strong> You have the right to be informed about how your data is collected and used.</li>
+                <li><strong>Right of access:</strong> You have the right to access your personal data and information about how it is processed.</li>
+                <li><strong>Right to rectification:</strong> You have the right to have inaccurate personal data corrected.</li>
+                <li><strong>Right to erasure:</strong> You have the right to have your personal data deleted in certain circumstances.</li>
+                <li><strong>Right to restrict processing:</strong> You have the right to restrict the processing of your personal data.</li>
+                <li><strong>Right to data portability:</strong> You have the right to receive your personal data in a structured, machine-readable format.</li>
+                <li><strong>Right to object:</strong> You have the right to object to the processing of your personal data.</li>
+                <li><strong>Rights related to automated decision making:</strong> You have rights related to automated decision making and profiling.</li>
+            </ul>
+
+            <h2>13. California Privacy Rights</h2>
+            <p>For California residents, you have additional rights under the California Consumer Privacy Act (CCPA):</p>
+            
+            <ul>
+                <li><strong>Right to know:</strong> You have the right to know what personal information is collected, used, shared, or sold.</li>
+                <li><strong>Right to delete:</strong> You have the right to request deletion of your personal information.</li>
+                <li><strong>Right to opt-out:</strong> You have the right to opt-out of the sale of personal information.</li>
+                <li><strong>Right to non-discrimination:</strong> You have the right to not receive discriminatory treatment for exercising your privacy rights.</li>
+            </ul>
+
+            <h2>14. Rate Limiting and IP Processing</h2>
+            
+            <h3>14.1 Rate Limiting System</h3>
+            <p>Qopy implements a multi-layered IP-based rate limiting system to prevent abuse and ensure fair service usage for all users. This system helps protect against spam, automated attacks, and service overload.</p>
+            
+            <h3>14.2 How Rate Limiting Works</h3>
+            <ul>
+                <li><strong>IP Address Processing:</strong> When you access our service, we temporarily process your IP address to enforce rate limits.</li>
+                <li><strong>Usage Limits:</strong> The system enforces different limits for different types of requests:
+                    <ul>
+                        <li>Burst protection: 30 requests per IP per minute</li>
+                        <li>General API protection: 100 requests per IP per 15 minutes</li>
+                        <li>Share API protection: 20 share requests per IP per 15 minutes</li>
+                        <li>Retrieval API protection: 50 retrieval requests per IP per 15 minutes</li>
+                    </ul>
+                </li>
+                <li><strong>Temporary Storage:</strong> IP addresses are only processed in memory for the duration of the rate limiting window and are not permanently stored.</li>
+                <li><strong>No Tracking:</strong> Rate limiting data is not used for user tracking, analytics, or any other purpose beyond preventing abuse.</li>
+            </ul>
+            
+            <h3>14.3 Rate Limit Exemptions</h3>
+            <ul>
+                <li><strong>Health Checks:</strong> Health check endpoints (/health, /api/health, /ping) are exempt from rate limiting.</li>
+                <li><strong>Admin Endpoints:</strong> Admin endpoints are protected by authentication rather than rate limiting.</li>
+            </ul>
+            
+            <h3>14.4 Rate Limit Responses</h3>
+            <p>When rate limits are exceeded, the service returns a 429 "Too Many Requests" status code with information about the limits and when they reset. This helps users understand and adjust their usage patterns.</p>
+
+            <h2>15. Cookies and Tracking Technologies</h2>
+            <p>Qopy is a web application that does not use cookies, local storage for tracking, analytics scripts, tracking pixels, or any other tracking technologies. No third-party scripts are loaded. QR codes are generated locally in your browser without external API calls.</p>
+
+            <h2>16. Third-Party Services</h2>
+            <p>Qopy may integrate with third-party services for specific functionality. These services have their own privacy policies, and we encourage you to review them. We are not responsible for the privacy practices of third-party services.</p>
+
+            <h2>17. Data Minimization</h2>
+            <p>We follow the principle of data minimization, collecting only the information necessary to provide our services. We do not collect unnecessary personal information and regularly review our data collection practices to ensure compliance with this principle.</p>
+
+            <h2>18. Security Best Practices</h2>
+            <p>To protect your privacy and security when using Qopy:</p>
+            
+            <ul>
+                <li><strong>Keep the application updated:</strong> Regularly update Qopy to ensure you have the latest security patches.</li>
+                <li><strong>Use strong passwords:</strong> If you enable password protection, use strong, unique passwords.</li>
+                <li><strong>Be mindful of sensitive data:</strong> Be cautious about sharing sensitive information and choose appropriate expiration times.</li>
+                <li><strong>Use access codes:</strong> For sensitive content, always add an access code for an additional layer of protection.</li>
+                <li><strong>Respect rate limits:</strong> Be aware of usage limits to avoid service interruptions.</li>
+            </ul>
+
+            <h2>19. Open Source Transparency</h2>
+            <p>Qopy is open-source software, which means the source code is publicly available for review. This transparency allows the community to verify our privacy and security practices. You can review the source code at our GitHub repository.</p>
+
+            <h2>20. Data Protection Officer</h2>
+            <p>For data protection inquiries, you can contact us at the email address above. We will respond to your inquiries within the timeframes required by applicable law.</p>
+
+            <h2>21. Complaints and Dispute Resolution</h2>
+            <p>If you have concerns about our data practices, we encourage you to contact us first. If you are not satisfied with our response, you may have the right to lodge a complaint with your local data protection authority.</p>
+
+            <h2>22. Data Transparency</h2>
+            <p>In the interest of full transparency, the following table lists every piece of data the server stores for each shared clip. This information can be independently verified by reviewing our <a href="https://github.com/helfinity/qopy.git" target="_blank" rel="noopener">open-source code</a>.</p>
+
+            <h3>22.1 Server-Side Stored Metadata</h3>
+            <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border-color); text-align:left;">
+                        <th style="padding:0.6rem;">Data</th>
+                        <th style="padding:0.6rem;">Actual value stored</th>
+                        <th style="padding:0.6rem;">Purpose</th>
+                        <th style="padding:0.6rem;">Lifetime</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Encrypted content</td>
+                        <td style="padding:0.6rem;">Binary blob (BYTEA)</td>
+                        <td style="padding:0.6rem;">Core functionality</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Anonymous filename</td>
+                        <td style="padding:0.6rem;">Random hash (e.g. <code>a7f3b2c9</code>)</td>
+                        <td style="padding:0.6rem;">File reference</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Generic content type</td>
+                        <td style="padding:0.6rem;"><code>text</code> or <code>file</code></td>
+                        <td style="padding:0.6rem;">Routing logic</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Generic MIME type</td>
+                        <td style="padding:0.6rem;"><code>application/octet-stream</code> or <code>text/plain</code></td>
+                        <td style="padding:0.6rem;">Response headers</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Padded file size</td>
+                        <td style="padding:0.6rem;">Size after padding (not original)</td>
+                        <td style="padding:0.6rem;">Chunk assembly</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Expiration time</td>
+                        <td style="padding:0.6rem;">Unix timestamp</td>
+                        <td style="padding:0.6rem;">Auto-deletion</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Access code hash</td>
+                        <td style="padding:0.6rem;">PBKDF2-SHA-512 hash (128 hex chars)</td>
+                        <td style="padding:0.6rem;">Authentication</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Feature flags</td>
+                        <td style="padding:0.6rem;">one_time, quick_share, has_password</td>
+                        <td style="padding:0.6rem;">Feature logic</td>
+                        <td style="padding:0.6rem;">Until expiration</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.6rem;">Aggregate statistics</td>
+                        <td style="padding:0.6rem;">Total clips, total accesses (no per-user data)</td>
+                        <td style="padding:0.6rem;">Admin dashboard</td>
+                        <td style="padding:0.6rem;">Permanent</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>22.2 Data the Server Never Sees</h3>
+            <p>The following data is protected by Qopy's zero-knowledge architecture and never reaches the server:</p>
+            <table style="width:100%; border-collapse:collapse; margin:1rem 0;">
+                <thead>
+                    <tr style="border-bottom:2px solid var(--border-color); text-align:left;">
+                        <th style="padding:0.6rem;">Data</th>
+                        <th style="padding:0.6rem;">How it's protected</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Plaintext content</td>
+                        <td style="padding:0.6rem;">Encrypted client-side before upload</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Real filename</td>
+                        <td style="padding:0.6rem;">Replaced with random hash on client</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Real MIME type</td>
+                        <td style="padding:0.6rem;">Encrypted inside file payload; server only sees generic type</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Access codes</td>
+                        <td style="padding:0.6rem;">Only PBKDF2-SHA-512 hash stored (600k iterations), plaintext never leaves browser</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">URL secrets</td>
+                        <td style="padding:0.6rem;">In URL fragment (<code>#</code>), never transmitted to server</td>
+                    </tr>
+                    <tr style="border-bottom:1px solid var(--border-color);">
+                        <td style="padding:0.6rem;">Decryption keys</td>
+                        <td style="padding:0.6rem;">Generated and used only in browser</td>
+                    </tr>
+                    <tr>
+                        <td style="padding:0.6rem;">IP addresses</td>
+                        <td style="padding:0.6rem;">Processed in-memory for rate limiting only, never stored in database</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>23. Conclusion</h2>
+            <p>At Qopy, we are committed to protecting your privacy and ensuring the security of your data. This Privacy Policy reflects our commitment to transparency and user control. We believe that privacy is a fundamental right, and we design our products with this principle in mind.</p>
+
+            <p><small>Last Updated: February 2026</small></p>
+        </div>
+    </div>
+
+    <footer>
+        <p data-i18n="footer.tagline">No logs, no tracking, auto-expires. Your privacy is protected.</p>
+        <p data-i18n="footer.built">Built for secure, anonymous text and file sharing</p>
+        <div class="legal-links">
+            <a href="/features.html" data-i18n="footer.features">Features</a>
+            <span class="separator">|</span>
+            <a href="/legal.html" data-i18n="footer.legal">Legal</a>
+            <span class="separator">|</span>
+            <a href="/privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+            <span class="separator">|</span>
+            <a href="/terms.html" data-i18n="footer.terms">Terms of Service</a>
+            <span class="separator">|</span>
+            <a href="/licensing.html" data-i18n="footer.licensing">Licensing</a>
+            <span class="separator">|</span>
+            <a href="https://github.com/helfinity/qopy.git" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </footer>
+</body>
+</html> 

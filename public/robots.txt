@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /account
+
+Sitemap: https://qopy.app/sitemap.xml

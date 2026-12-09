@@ -1,0 +1,8 @@
+node_modules/
+coverage/
+public/dist/
+public/qrcode.min.js
+public/fonts/
+package-lock.json
+*.min.js
+*.min.css

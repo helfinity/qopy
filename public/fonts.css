@@ -1,0 +1,12 @@
+/* Shared web fonts for self-contained pages (admin, manage, payment).
+   Contains only @font-face rules — no selectors — so it can be linked alongside
+   a page's own inline \3c style> without any collisions. Mirrors the @font-face
+   block in styles.css. Self-hosted (latin subset incl. German umlauts);
+   no third-party requests. */
+@font-face {
+  font-family: 'Hanken Grotesk';
+  src: url('./fonts/HankenGrotesk.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}

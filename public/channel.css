@@ -1,0 +1,182 @@
+/* Device channel pages (/devices, /device), on top of account.css */
+.ch .acc-card h1 {
+  font-size: 20px;
+}
+
+.acc-card label {
+  display: block;
+  margin: 12px 0 6px;
+  font-size: 14px;
+}
+
+.acc-card textarea,
+.acc-card select,
+.acc-card input[type='file'] {
+  width: 100%;
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--acc-border);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ch-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.ch-row select {
+  width: auto;
+}
+
+.ch-check {
+  display: inline-flex !important;
+  gap: 6px;
+  align-items: center;
+  margin: 0 !important;
+}
+
+.ch-inline {
+  display: flex;
+  gap: 8px;
+}
+
+.ch-inline .acc-btn {
+  margin: 0;
+  width: auto;
+}
+
+.ch-code-input {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.ch-inline .ch-code-input {
+  width: 7.5em;
+}
+
+.ch-result {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.ch-big-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 34px;
+  letter-spacing: 0.15em;
+  color: var(--acc-accent);
+}
+
+.ch-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.ch-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--acc-border);
+}
+
+.ch-list li:first-child {
+  border-top: 0;
+}
+
+.ch-list .ch-meta {
+  color: var(--acc-muted);
+  font-size: 13px;
+}
+
+.ch-list code {
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+
+.ch-list button {
+  margin: 0;
+  width: auto;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
+.ch-received pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--acc-bg);
+  border: 1px solid var(--acc-border);
+  border-radius: 10px;
+  padding: 12px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.ch-pairing {
+  margin-top: 12px;
+  text-align: center;
+}
+
+.ch-qr {
+  display: flex;
+  justify-content: center;
+  margin: 12px 0;
+}
+
+.ch-pair-code {
+  display: block;
+  font-size: 14px;
+  word-break: break-all;
+  padding: 8px;
+  background: var(--acc-bg);
+  border-radius: 8px;
+}
+
+.ch-danger {
+  margin-top: 20px;
+}
+
+.ch-danger summary {
+  cursor: pointer;
+  color: var(--acc-muted);
+  font-size: 14px;
+}
+
+.acc-card input:not([type='file'], [type='checkbox'], [type='email']) {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border: 1px solid var(--acc-border);
+  border-radius: 10px;
+  margin-bottom: 4px;
+}
+
+.ch-inline input.ch-code-input {
+  width: 7.5em;
+  margin: 0;
+}
+
+a.acc-btn {
+  text-align: center;
+  text-decoration: none;
+}
+
+.ch-list li > div:last-child {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.acc-head .acc-btn {
+  width: auto;
+  margin: 0;
+}
